@@ -1,8 +1,10 @@
 import { useEffect, useState } from 'react'
 import { Header, Hero } from './components/Home'
 import { Monogram } from './components/Marks'
-import { About, Contact, Expertise } from './components/Chapters'
+import { Contact } from './components/Chapters'
+import { Toolkit } from './components/Toolkit'
 import { Work } from './components/Work'
+import { Story } from './components/Story'
 import { useMagnets, useNavigation, useReducedMotion, useStoryMotion } from './hooks/motion'
 
 export function App() {
@@ -29,8 +31,8 @@ export function App() {
       <Header />
       <main id="main" tabIndex={-1}>
         <Hero motion={motion} reduced={reduced} toggle={() => setPaused(!paused)} />
-        <About />
-        <Expertise />
+        <Story motion={motion} />
+        <Toolkit motion={motion} />
         <Work motion={motion} />
       </main>
       <Contact />

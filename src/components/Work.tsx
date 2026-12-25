@@ -1,12 +1,8 @@
 import { useLayoutEffect, useRef, useState, useEffect } from 'react'
 import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { projects, type Project } from '../content'
-import { goTo } from '../hooks/motion'
 import { Preview } from './Preview'
 
-const count = projects.length
-const desktop = '(min-width: 961px) and (min-height: 670px) and (pointer: fine)'
 
 function Stack({ project }: { project: Project }) {
   return <ul className="stack" aria-label="Technologies">{project.stack.map(tech => <li key={tech}>{tech}</li>)}</ul>
@@ -43,113 +39,58 @@ function Details({ project, onClose }: { project: Project; onClose: () => void }
 }
 
 export function Work({ motion }: { motion: boolean }) {
-  const section = useRef<HTMLElement>(null)
-  const pin = useRef<ScrollTrigger | null>(null)
-  const [active, setActive] = useState<number | null>(null)
-  const [open, setOpen] = useState<Project | null>(null)
+  const section=useRef<HTMLElement>(null)
+  const [active,setActive]=useState(0)
+  const [open,setOpen]=useState<Project|null>(null)
+  const [hovered,setHovered]=useState(false)
+  const preview=projects[active]
+  useLayoutEffect(()=>{
+    if(!motion || !section.current)return
+    const el=section.current
+    const ctx=gsap.context(()=>{
+      const tl=gsap.timeline({scrollTrigger:{trigger:el,start:'top 95%',end:'top top',scrub:.45}})
+      tl.fromTo('.gallery-veil',{clipPath:'circle(108% at 50% 50%)'},{clipPath:'circle(0% at 50% 50%)',duration:1.05,ease:'power2.inOut'},0)
+        .fromTo('.gallery-title',{yPercent:80,rotation:-9,opacity:0},{yPercent:0,rotation:0,opacity:1,duration:.65},.28)
+        .fromTo('.project-choice',{yPercent:100,rotation:(i)=>Math.cos(i)*9,opacity:0},{yPercent:0,rotation:0,opacity:1,stagger:.14,duration:.55},.5)
+        .fromTo('.gallery-float',{scale:.12,yPercent:55,rotate:(i)=>i%2?37:-37,opacity:0},{scale:1,yPercent:0,rotate:0,opacity:1,stagger:.12,duration:.8},.6)
+        .fromTo('.gallery-caption',{y:25,opacity:0},{y:0,opacity:1,duration:.5},1.05)
 
-  useLayoutEffect(() => {
-    if (!motion) return
-    const mm = gsap.matchMedia()
-    mm.add({ desktop, stack: 'all' }, context => {
-      const cards = gsap.utils.toArray<HTMLElement>('.project', section.current)
-      const devices = cards.map(card => card.querySelector<HTMLElement>('.device-stage')!)
-      if (!context.conditions?.desktop) {
-        devices.forEach(device => {
-          gsap.from(device, { yPercent: 9, scale: .93, ease: 'none',
-            scrollTrigger: { trigger: device, start: 'top 96%', end: 'center 55%', scrub: true } })
-        })
-        return
-      }
-      // CSS holds the viewport in place. The timeline leaves reading time
-      // at each stop, then moves the scene and device at different speeds.
-      section.current!.style.setProperty('--slides', String(count))
-      section.current!.classList.add('pinned')
-      const timeline = gsap.timeline({ paused: true })
-      cards.forEach((card, i) => {
-        gsap.set(card, { xPercent: i === 0 ? 0 : 112 })
-        if (i === 0) return
-        const at = (i - 1) + .2
-        timeline.to(cards[i - 1], { xPercent: -112, duration: .6, ease: 'power2.inOut' }, at)
-          .to(card, { xPercent: 0, duration: .6, ease: 'power2.inOut' }, at)
-          .fromTo(devices[i], { xPercent: 18, rotate: 5, scale: .85 },
-            { xPercent: 0, rotate: 0, scale: 1, duration: .82, ease: 'power2.out' }, at - .08)
-      })
-      timeline.to({}, { duration: .06 }, count - 1 - .06)
-      let last = -1
-      function show(trigger: ScrollTrigger) {
-        timeline.progress(trigger.progress)
-        const idx = Math.round(trigger.progress * (count - 1))
-        if (idx !== last) { last = idx; setActive(idx) }
-      }
-      pin.current = ScrollTrigger.create({
-        trigger: section.current, start: 'top top', end: 'bottom bottom',
-        onUpdate: show, onRefresh: show, invalidateOnRefresh: true,
-      })
-      show(pin.current)
-      // Settle only when scrolling stops in the middle of a transition.
-      const settle = () => {
-        const trigger = pin.current
-        if (!trigger?.isActive || document.querySelector('dialog[open]')) return
-        const progress = trigger.progress * (count - 1)
-        const nearest = Math.round(progress)
-        if (Math.abs(progress - nearest) > .21) {
-          goTo(trigger.start + nearest * (trigger.end - trigger.start) / (count - 1), false, .44)
-        }
-      }
-      ScrollTrigger.addEventListener('scrollEnd', settle)
-      return () => {
-        ScrollTrigger.removeEventListener('scrollEnd', settle)
-        section.current?.classList.remove('pinned')
-        pin.current = null
-        setActive(null)
-      }
-    }, section)
-    return () => mm.revert()
-  }, [motion])
-
-  function select(index: number) {
-    const trigger = pin.current
-    if (!trigger) return
-    goTo(trigger.start + (trigger.end - trigger.start) * index / (count - 1))
-  }
-
-  return (
-    <section id="work" className="work chapter" ref={section} aria-labelledby="work-title" tabIndex={-1}>
-      <div className="stage">
-        <div className="shell stage-body">
-          <div className="work-top">
-            <h2 className="display" id="work-title">Selected <em>work.</em></h2>
-            <div className="picker" role="group" aria-label="Choose a project">
-              {projects.map((p,i) => <button key={p.id} aria-label={`Show ${p.name}`}
-                aria-pressed={i === active} onClick={() => select(i)}>0{i+1}</button>)}
-            </div>
-          </div>
-          <div className="project-rail">
-            {projects.map((project, index) =>
-              <article className="project" key={project.id} inert={active !== null && active !== index}>
-                <div className="artwork">
-                  <Preview project={project} />
-                  <button aria-haspopup="dialog" className="open-preview" onClick={() => setOpen(project)}
-                    aria-label={'Preview ' + project.name}><span className="plus" /></button>
-                </div>
-                <div className="project-copy">
-                  <p className="eyebrow">{project.kind}</p>
-                  <h3>{project.name}</h3>
-                  <p>{project.summary}</p>
-                  <Stack project={project} />
-                  <div className="links">
-                    <button aria-haspopup="dialog" aria-label={'Project details for ' + project.name} className="text-link" onClick={() => setOpen(project)}>Project details</button>
-                    <a aria-label={'Visit site for ' + project.name} className="text-link" href={project.url} target="_blank" rel="noreferrer">Visit site</a>
-                    <a aria-label={project.name + ' on GitHub'} className="text-link" href={project.repo} target="_blank" rel="noreferrer">GitHub</a>
-                  </div>
-                </div>
-              </article>
-            )}
-          </div>
-        </div>
+    },el)
+    return()=>ctx.revert()
+  },[motion])
+  useEffect(()=>{
+    const el=section.current
+    if(!el||!motion||!matchMedia('(hover:hover) and (pointer:fine)').matches)return
+    const move=(e:PointerEvent)=>{
+      const r=el.querySelector('.gallery-sticky')!.getBoundingClientRect()
+      const x=Math.max(-1,Math.min(1,(e.clientX-r.left-r.width*.5)/(r.width*.5)))
+      const y=Math.max(-1,Math.min(1,(e.clientY-r.top-r.height*.5)/(r.height*.5)))
+      el.style.setProperty('--mouse-x',String(x));el.style.setProperty('--mouse-y',String(y))
+    }
+    el.addEventListener('pointermove',move,{passive:true})
+    return()=>el.removeEventListener('pointermove',move)
+  },[motion])
+  return <section id="work" ref={section} className={'work-gallery'+(motion?' animated':'')+(hovered?' hovering':'')} aria-labelledby="work-title" tabIndex={-1}>
+    <div className="gallery-sticky">
+      <div className="gallery-veil" aria-hidden="true"/>
+      <div className="gallery-cloud" aria-hidden="true">
+        {projects.map((p,i)=><div className={'gallery-float float-'+i+(i===active?' selected':'')} key={p.id}>
+          <div className="floating-card"><Preview project={p}/></div>
+        </div>)}
       </div>
-      {open && <Details project={open} onClose={() => setOpen(null)} />}
-    </section>
-  )
+      <h2 className="gallery-title" id="work-title">Projects.</h2>
+      <div className="gallery-index" role="group" aria-label="Explore selected projects">
+        {projects.map((p,i)=><button key={p.id} className={'project-choice'+(i===active?' active':'')} aria-pressed={i===active}
+          onPointerEnter={e=>{if(e.pointerType==='mouse'){setActive(i);setHovered(true)}}}
+          onPointerLeave={()=>setHovered(false)} onFocus={()=>setActive(i)}
+          onClick={()=>{setActive(i); if(matchMedia('(min-width:901px) and (hover:hover) and (pointer:fine)').matches)setOpen(p)}}>{p.name}<span className="project-marker">0{i+1}</span></button>)}
+      </div>
+      <div className="gallery-mobile-art" key={preview.id}><Preview project={preview}/></div>
+      <div className="gallery-caption">
+        <div className="gallery-caption-text" key={preview.id}><p>{preview.kind}</p><span>{preview.stack.join(' · ')}</span></div>
+        <button className="gallery-detail magnet" aria-haspopup="dialog" onClick={()=>setOpen(preview)}>View project <span aria-hidden="true">+</span></button>
+      </div>
+    </div>
+    {open && <Details project={open} onClose={()=>setOpen(null)}/>}
+  </section>
 }

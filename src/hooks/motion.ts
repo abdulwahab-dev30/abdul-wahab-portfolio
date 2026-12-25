@@ -62,22 +62,11 @@ export function useStoryMotion(motion: boolean) {
   useLayoutEffect(() => {
     if (!motion) return
     const ctx = gsap.context(() => {
-      gsap.fromTo('.art-stage', { '--art-shift': '0%' }, { '--art-shift': '22%', ease: 'none', scrollTrigger: {
-        trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true,
-      } })
-      gsap.from('.manifesto span', { opacity: .26, stagger: .085, ease: 'none',
-        scrollTrigger: { trigger: '.manifesto', start: 'top 85%', end: 'bottom 52%', scrub: .35 },
-      })
       gsap.utils.toArray<HTMLElement>('.reveal').forEach(el => {
-        gsap.from(el, { y: 38, opacity: 0, ease: 'power3.out', duration: 1,
+        gsap.from(el, { y: 85, opacity: 0, rotate: -3, ease: 'power3.out', duration: 1,
           scrollTrigger: { trigger: el, start: 'top 94%', once: true } })
       })
-      gsap.utils.toArray<HTMLElement>('.journey li').forEach(el => {
-        gsap.from(el, { y: 24, opacity: .3, ease: 'none',
-          scrollTrigger: { trigger: el, start: 'top 91%', end: 'top 58%', scrub: true } })
-      })
-      gsap.fromTo('.journey ol', { '--progress': 0 }, { '--progress': 1, ease: 'none',
-        scrollTrigger: { trigger: '.journey ol', start: 'top 65%', end: 'bottom 52%', scrub: true } })
+
       gsap.from('.horizon', { scaleX: .16, yPercent: 36, ease: 'power1.out',
         scrollTrigger: { trigger: '.contact', start: 'top bottom', end: 'top 29%', scrub: true } })
     })

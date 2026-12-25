@@ -1,7 +1,8 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { gsap } from 'gsap'
 import { sections } from '../content'
-import { Globe, Monogram, Star, Tiles } from './Marks'
-import { Sculpture } from './Sculpture'
+import { Globe, Monogram, Star } from './Marks'
+
 
 export function Header() {
   const bar = useRef<HTMLElement>(null)
@@ -13,6 +14,7 @@ export function Header() {
     let selected = 'home'
     function update() {
       bar.current?.classList.toggle('compact', scrollY > 30)
+      bar.current?.style.setProperty('--scroll-progress', String(Math.max(0,Math.min(1,scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)))))
       const current = targets.filter(el => el.getBoundingClientRect().top <= innerHeight * .42).pop()
       if (current && selected !== current.id) {
         selected = current.id
@@ -38,6 +40,10 @@ export function Header() {
 
   return (
     <header className="header" ref={bar}>
+      <div className="reading-progress" aria-hidden="true"/>
+      <nav className="chapter-rail" aria-label="Scroll chapters">
+        {sections.map(([id,title])=><a key={id} href={'#'+id} aria-label={title+' chapter'} aria-current={active===id?'location':undefined}><span/></a>)}
+      </nav>
       <div className="shell header-inner">
         <a href="#home" aria-label="Abdul Wahab, home" className="logo"><Monogram /></a>
         <nav className="desktop-nav" aria-label="Primary">{links()}</nav>
@@ -74,28 +80,50 @@ function LocalTime() {
 
 type HeroProps = { motion: boolean; reduced: boolean; toggle: () => void }
 
+function MonogramSculpture() {
+  return <div className="signature-object" aria-hidden="true">
+    <div className="signature-turn">
+      {Array.from({length:13},(_,i)=><div key={i} className={'signature-layer'+(i===12?' front':i===0?' back':'')} style={{'--depth':(i-6)*2.8+'px','--shade':i%3} as React.CSSProperties}><Monogram/></div>)}
+    </div>
+  </div>
+}
+
 export function Hero({ motion, reduced, toggle }: HeroProps) {
+  const host=useRef<HTMLElement>(null)
+  useLayoutEffect(()=>{
+    if(!motion || !host.current)return
+    const element=host.current
+    const context=gsap.context(()=>{
+      const tl=gsap.timeline({scrollTrigger:{trigger:element,start:'top top',end:'bottom bottom',scrub:.45}})
+      tl.to('.signature-name .hero-glyph',{yPercent:(i)=>Math.sin(i*1.2)*180-120,xPercent:(i)=>Math.cos(i*.83)*70,rotate:(i)=>Math.sin(i)*48,opacity:0,stagger:.033,duration:.9},0)
+        .fromTo('.signature-role .role-letter',{yPercent:130,rotate:(i)=>Math.cos(i)*35,opacity:0},{yPercent:0,rotate:0,opacity:1,stagger:.027,duration:.62,ease:'power3.out'},.4)
+        .to('.signature-object',{rotateZ:-15,scale:1.14,xPercent:-3,duration:1.1,ease:'power2.inOut'},0)
+        .to('.signature-name',{opacity:0,duration:.2},.8)
+        .to('.hero-glass-bg',{xPercent:-8,scale:1.18,rotate:8,duration:1.2},0)
+        .to('.signature-role .role-letter',{yPercent:(i)=>Math.sin(i*.7)*200+90,xPercent:(i)=>Math.sin(i*1.2)*110,rotation:(i)=>Math.cos(i)*42,opacity:0,duration:.5,stagger:.017},1.65)
+        .to('.signature-object',{scale:3.8,rotateZ:110,opacity:0,duration:.73},1.55)
+        .to('.hero-glass-bg',{scale:1.55,opacity:.12,duration:.7},1.55)
+    },element)
+    return()=>context.revert()
+  },[motion])
+  const role=(word:string)=>Array.from(word).map((c,i)=><span className="role-letter" aria-hidden="true" key={i}>{c===' '?'\u00a0':c}</span>)
   return (
-    <section id="home" className="hero" aria-labelledby="name" tabIndex={-1}>
-      <div className="shell hero-inner">
-        <Sculpture motion={motion} />
-        <div className="intro">
-          <p className="eyebrow intro-label">Full-stack developer</p>
-          <h1 id="name" aria-label="Abdul Wahab">
-            <span className="line"><span>Abdul</span></span>{' '}
-            <span className="line surname"><span><em>Wahab</em><b>.</b></span></span>
+    <section id="home" ref={host} className={'signature-hero'+(motion?' animated':'')} aria-labelledby="name" tabIndex={-1}>
+      <div className="signature-sticky">
+        <div className="hero-glass-bg" aria-hidden="true"><i/><i/><i/></div>
+        <div className="signature-inner">
+          <div className="signature-small"><span>Abdul Wahab</span><span>Full-stack &amp; mobile developer</span></div>
+          <h1 className="signature-name" id="name" aria-label="Abdul Wahab">
+            <span className="signature-row">{Array.from("abdul").map((c,i)=><span className="hero-glyph" key={i} aria-hidden="true">{c}</span>)}</span>
+            <span className="signature-row">{Array.from("wahab").map((c,i)=><span className="hero-glyph" key={i} aria-hidden="true">{c}</span>)}<span className="hero-glyph signature-period" aria-hidden="true">.</span></span>
           </h1>
-          <p className="statement">I build web and mobile apps, from the interface to the APIs behind it.</p>
-          <a href="#work" className="primary magnet"><Tiles />Explore my work</a>
+          <div className="signature-role" aria-label="Full-stack developer"><div>{role('full-stack')}</div><div>{role('developer')}</div><span>web · mobile · systems</span></div>
+          <MonogramSculpture/>
         </div>
-        <div className="hero-meta">
-          <a href="#about" className="scroll-cue"><span className="mouse" aria-hidden="true" />Scroll to explore</a>
-          <span className="hairline" />
-          <LocalTime />
-          {!reduced && <button type="button" onClick={toggle} className="motion-toggle"
-            aria-label={motion ? 'Pause motion' : 'Enable motion'} title={motion ? 'Pause motion' : 'Enable motion'}>
-            <span className={motion ? 'pause-icon' : 'play-icon'} />
-          </button>}
+        <div className="signature-footer">
+          <a href="#about" className="signature-scroll magnet"><span className="signature-down">↓</span><span>Scroll to explore</span></a>
+          <span className="signature-location"><LocalTime/></span>
+          <div className="signature-actions"><a href="#work" className="signature-work magnet">Selected work</a>{!reduced && <button type="button" onClick={toggle} className="motion-toggle" aria-label={motion?'Pause motion':'Enable motion'} title={motion?'Pause motion':'Enable motion'}><span className={motion?'pause-icon':'play-icon'}/></button>}</div>
         </div>
       </div>
     </section>

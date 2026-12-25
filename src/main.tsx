@@ -7,6 +7,8 @@ import './styles/base.css'
 import './styles/hero.css'
 import './styles/chapters.css'
 import './styles/work.css'
+import './styles/cinema.css'
+import './styles/signature.css'
 import { App } from './App'
 
 createRoot(document.getElementById('root')!).render(<App />)
