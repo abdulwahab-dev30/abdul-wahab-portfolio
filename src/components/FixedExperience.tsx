@@ -56,6 +56,30 @@ function Identity({go}:{go:(n:number)=>void}) {
   </div>
 }
 
+function OpeningSequence({onFinish}:{onFinish:()=>void}) {
+  useEffect(()=>{
+    const timer=window.setTimeout(onFinish,3100)
+    const key=(e:KeyboardEvent)=>{if(e.key==='Escape'){e.preventDefault();onFinish()}}
+    const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+    const change=()=>{if(reduced.matches)onFinish()}
+    window.addEventListener('keydown',key);reduced.addEventListener('change',change)
+    return()=>{window.clearTimeout(timer);window.removeEventListener('keydown',key);reduced.removeEventListener('change',change)}
+  },[onFinish])
+  return <div className="opening-film" role="region" aria-label="Cinematic introduction">
+    <div className="opening-ambient" aria-hidden="true">
+      <div className="opening-beam"/>
+      <div className="opening-halo"><i/><i/><i/></div>
+      <div className="opening-silhouette"><img src="/hero-portrait-red.webp" fetchPriority="high" alt="" width="960" height="1280"/></div>
+      <div className="opening-shade"/>
+      <div className="opening-title"><span>ABDUL</span><span>WAHAB</span></div>
+      <div className="opening-role">FULL-STACK <b>[DEVELOPER]</b></div>
+      <div className="opening-logo">AW<span>.</span></div>
+      <div className="opening-track"><i/></div>
+    </div>
+    <button className="opening-skip" onClick={onFinish}>Skip intro <span>↗</span></button>
+  </div>
+}
+
 function Statement() {
   const [running,setRunning]=useState(false)
   return <div className={'code-experience'+(running?' code-running':'')}>
@@ -242,6 +266,8 @@ export function FixedExperience(){
   const track=useRef<HTMLDivElement>(null)
   const motion=useRef(true)
   const [paused,setPaused]=useState(motionPreference)
+  const [intro,setIntro]=useState(()=>start===0&&!motionPreference())
+  const finishIntro=useCallback(()=>setIntro(false),[])
   const [opened,setOpened]=useState<Project|null>(null)
   const [menu,setMenu]=useState(false)
   const lastWheel=useRef(0)
@@ -288,6 +314,7 @@ export function FixedExperience(){
   },[pick,go])
   useEffect(()=>{
     const wheel=(e:WheelEvent)=>{
+      if(intro){e.preventDefault();return}
       if(e.ctrlKey||e.metaKey||document.querySelector('dialog[open]')||menu)return
       if(Math.abs(e.deltaY)<5||Math.abs(e.deltaX)>Math.abs(e.deltaY))return
       const target=e.target as HTMLElement|null
@@ -303,6 +330,7 @@ export function FixedExperience(){
       go(current.current+(e.deltaY>0?1:-1))
     }
     const key=(e:KeyboardEvent)=>{
+      if(intro)return
       if(document.querySelector('dialog[open]')||menu||e.ctrlKey||e.metaKey||e.altKey)return
       const target=e.target as HTMLElement
       if(target?.matches('button,a,input,textarea,select,[contenteditable]')||target?.closest('button,a'))return
@@ -313,7 +341,7 @@ export function FixedExperience(){
     window.addEventListener('wheel',wheel,{passive:false})
     window.addEventListener('keydown',key)
     return()=>{window.removeEventListener('wheel',wheel);window.removeEventListener('keydown',key)}
-  },[go,menu])
+  },[go,menu,intro])
   useEffect(()=>{
     const media=matchMedia('(prefers-reduced-motion: reduce)')
     const sync=()=>setPaused(media.matches)
@@ -325,11 +353,11 @@ export function FixedExperience(){
     return()=>clearTimeout(timer)
   },[frame.serial,frame.previous])
   useEffect(()=>{
-    if(!opened&&!menu)return
+    if(!opened&&!menu&&!intro)return
     const previous=document.documentElement.style.overflow
     document.documentElement.style.overflow='hidden'
     return()=>{document.documentElement.style.overflow=previous}
-  },[opened,menu])
+  },[opened,menu,intro])
   // Native touch scroll normally drives the snap track. If a fixed element prevents that
   // on a mobile browser, interpret its completed vertical swipe once.
   useEffect(()=>{
@@ -355,7 +383,7 @@ export function FixedExperience(){
   const chapter=chapters[frame.active]
   return <div className={'experience'+(paused?' motion-off':'')}>
     <div className="scroll-track" ref={track} aria-hidden="true">{chapters.map(c=><div className="scroll-step" id={c.id} key={c.id}/>)}</div>
-    <div className={'fixed-stage chrome-'+chapter.theme} ref={stageRef}>
+    <div className={'fixed-stage chrome-'+chapter.theme} ref={stageRef} inert={intro}>
       {frame.previous!==null&&scene(frame.previous,true)}
       {scene(frame.active,false)}
       <header className="film-header">
@@ -375,6 +403,7 @@ export function FixedExperience(){
         </div>
       </footer>
     </div>
+    {intro&&<OpeningSequence onFinish={finishIntro}/>}
     {opened&&<CaseStudy project={opened} onClose={()=>setOpened(null)}/>}
   </div>
 }
