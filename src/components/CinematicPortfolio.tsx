@@ -27,51 +27,101 @@ function Intro({finish}:{finish:()=>void}) {
   const ref=useRef<HTMLCanvasElement>(null)
   useEffect(()=>{
     const c=ref.current!, ctx=c.getContext('2d')!
-    let raf=0, start=performance.now(), w=0,h=0,ratio=1
-    let points:{x:number;y:number;dx:number;dy:number;alpha:number}[]=[]
+    let raf=0, start=performance.now(), w=0,h=0
+    let points:{x:number;y:number;dx:number;dy:number;alpha:number;size:number}[]=[]
     const resize=()=>{
-      w=c.clientWidth;h=c.clientHeight;ratio=Math.min(devicePixelRatio,1.5);c.width=w*ratio;c.height=h*ratio
-      ctx.setTransform(ratio,0,0,ratio,0,0)
+      w=c.clientWidth;h=c.clientHeight;const ratio=Math.min(devicePixelRatio,1.5)
+      c.width=Math.round(w*ratio);c.height=Math.round(h*ratio);ctx.setTransform(ratio,0,0,ratio,0,0)
       const glyph=document.createElement('canvas');glyph.width=w;glyph.height=h
       const g=glyph.getContext('2d',{willReadFrequently:true})!
-      g.font='900 '+Math.min(w*.158,h*.20)+'px Arial, sans-serif'
-      g.textAlign='center';g.textBaseline='middle';g.fillStyle='white'
+      g.font='900 '+Math.min(w*.15,h*.18)+'px Arial, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillStyle='white'
       g.fillText('PORTFOLIO',w/2,h/2,w*.88)
-      const pixels=g.getImageData(0,0,w,h).data
-      points=[]
-      const stride=w<600?4:6
-      for(let y=0;y<h;y+=stride)for(let x=0;x<w;x+=stride)if(pixels[(y*w+x)*4+3]>100){
-        const a=Math.random()*Math.PI*2, d=Math.random()*Math.max(w,h)*.7
-        points.push({x,y,dx:Math.cos(a)*d,dy:Math.sin(a)*d,alpha:.5+Math.random()*.5})
+      const data=g.getImageData(0,0,w,h).data;points=[]
+      const stride=w<600?3:5
+      for(let y=0;y<h;y+=stride)for(let x=0;x<w;x+=stride)if(data[(y*w+x)*4+3]>100){
+        const a=Math.random()*Math.PI*2,d=Math.random()*Math.max(w,h)*.55
+        points.push({x,y,dx:Math.cos(a)*d,dy:Math.sin(a)*d,alpha:.54+Math.random()*.46,size:1.25+Math.random()*1.3})
       }
     }
     resize()
+    const bounce=(x:number)=>{const n=7.5625,d=2.75;if(x<1/d)return n*x*x;if(x<2/d){x-=1.5/d;return n*x*x+.75}if(x<2.5/d){x-=2.25/d;return n*x*x+.9375}x-=2.625/d;return n*x*x+.984375}
     const tick=(now:number)=>{
-      const t=(now-start)/1000
+      const t=(now-start)/1000,cx=w/2,cy=h/2
       ctx.fillStyle='#050505';ctx.fillRect(0,0,w,h)
-      const cx=w/2,cy=h/2
-      if(t<.95){
-        const p=Math.min(1,t/.75), y=cy-(1-p)*h*.36+Math.sin(p*Math.PI*3)*(1-p)*h*.08
-        const glow=ctx.createRadialGradient(cx,y,0,cx,y,65)
-        glow.addColorStop(0,'rgba(213,223,255,.21)');glow.addColorStop(1,'rgba(255,255,255,0)')
-        ctx.fillStyle=glow;ctx.fillRect(cx-65,y-65,130,130);ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(cx,y,5+3*ease(p),0,Math.PI*2);ctx.fill()
-      } else {
-        const gather=ease((t-.95)/1.08), fade=1-ease((t-2.5)/.5)
-        for(const p of points){
-          const x=cx+(p.x-cx)*gather+p.dx*Math.sin(Math.PI*gather)*.46
-          const y=cy+(p.y-cy)*gather+p.dy*Math.sin(Math.PI*gather)*.46
-          ctx.globalAlpha=p.alpha*fade;ctx.fillStyle='#f2f2f2';ctx.fillRect(x,y,w<600?2:3,w<600?2:3)
+      if(t<1.48){
+        const unit=Math.min(w,h),d=unit*.32
+        const y=t<.94?cy-d*(1-bounce(Math.min(1,t/.94))):cy
+        const glow=ctx.createRadialGradient(cx,y,0,cx,y,unit*.14);glow.addColorStop(0,'rgba(216,222,255,.22)');glow.addColorStop(1,'rgba(255,255,255,0)')
+        ctx.fillStyle=glow;ctx.fillRect(cx-unit*.15,y-unit*.15,unit*.3,unit*.3)
+        ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(cx,y,unit*.012,0,Math.PI*2);ctx.fill()
+        if(t>.93){const q=ease((t-.93)/.33);ctx.globalAlpha=q;const bh=unit*.055*q;ctx.fillRect(cx-unit*.008,y-unit*.021-bh,unit*.016,bh);ctx.globalAlpha=1}
+      }else{
+        const p=Math.max(0,Math.min(1,(t-1.48)/.96)),gather=ease(p),burst=Math.sin(p*Math.PI)
+        for(const a of points){
+          const x=cx+(a.x-cx)*gather+a.dx*burst*.72,y=cy+(a.y-cy)*gather+a.dy*burst*.72
+          ctx.globalAlpha=a.alpha;ctx.fillStyle='#fff';ctx.fillRect(x,y,a.size,a.size)
         }
         ctx.globalAlpha=1
+        if(t<1.72){const flash=(1-(t-1.48)/.24)*.65;ctx.fillStyle='rgba(245,248,255,'+flash+')';ctx.fillRect(0,0,w,h)}
       }
-      if(t<3.05)raf=requestAnimationFrame(tick);else finish()
+      if(t<2.88)raf=requestAnimationFrame(tick);else finish()
     }
-    raf=requestAnimationFrame(tick)
-    window.addEventListener('resize',resize)
+    raf=requestAnimationFrame(tick);window.addEventListener('resize',resize)
     return()=>{cancelAnimationFrame(raf);window.removeEventListener('resize',resize)}
   },[finish])
   useEffect(()=>{const key=(e:KeyboardEvent)=>{if(e.key==='Escape')finish()};window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key)},[finish])
-  return <div className="cp-intro" aria-label="Cinematic portfolio opening"><canvas ref={ref} aria-hidden="true"/><div className="cp-intro-brand">ABDUL WAHAB <sup>©</sup></div><div className="cp-intro-line"><i/></div><button className="cp-skip" onClick={finish}>SKIP INTRO <span>↗</span></button></div>
+  return <div className="cp-intro cp-dot-intro" aria-label="Bouncing dot and particle opening"><canvas ref={ref} aria-hidden="true"/><button className="cp-skip" onClick={finish}>SKIP INTRO <span>↗</span></button></div>
+}
+
+function ParticlePortrait(){
+  const surface=useRef<HTMLCanvasElement>(null)
+  const [ready,setReady]=useState(false)
+  useEffect(()=>{
+    const canvas=surface.current!,ctx=canvas.getContext('2d')
+    if(!ctx)return
+    const portrait=new Image();let cancelled=false
+    const draw=()=>{
+      if(cancelled||!portrait.complete||!portrait.naturalWidth)return
+      const rect=canvas.getBoundingClientRect()
+      if(rect.width<10||rect.height<10)return
+      const width=Math.min(850,Math.round(rect.width*1.3)),height=Math.round(width*rect.height/rect.width)
+      canvas.width=width;canvas.height=height
+      const sample=document.createElement('canvas');sample.width=width;sample.height=height
+      const sc=sample.getContext('2d',{willReadFrequently:true})!
+      const scale=Math.max(width/portrait.naturalWidth,height/portrait.naturalHeight)
+      const iw=portrait.naturalWidth*scale,ih=portrait.naturalHeight*scale
+      sc.drawImage(portrait,(width-iw)/2,(height-ih)*.39,iw,ih)
+      const pixels=sc.getImageData(0,0,width,height).data
+      let seed=278591
+      const rand=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+      ctx.clearRect(0,0,width,height)
+      const lum=(x:number,y:number)=>{const n=(y*width+x)*4;return(pixels[n]*.2126+pixels[n+1]*.7152+pixels[n+2]*.0722)/255}
+      const step=width<600?2:2.5
+      for(let y=2;y<height-2;y+=step)for(let x=2;x<width-2;x+=step){
+        const sx=Math.floor(x),sy=Math.floor(y),l=lum(sx,sy)
+        const edge=Math.max(Math.abs(l-lum(sx+1,sy)),Math.abs(l-lum(sx,sy+1)))
+        // Preserve the original facial geometry; scatter only where the real photo is illuminated.
+        const intensity=Math.min(1,Math.max(0,(l-.075)/.80)*1.55+edge*1.1)
+        if(rand()>Math.pow(intensity,.85)*.98)continue
+        const opacity=.36+Math.pow(intensity,.68)*.64
+        ctx.globalAlpha=opacity*(.68+rand()*.32)
+        ctx.fillStyle='#f6f7f9';const size=.85+intensity*1.55+rand()*.45
+        ctx.fillRect(x+(rand()-.5)*1.8,y+(rand()-.5)*1.8,size,size)
+      }
+      ctx.globalAlpha=1
+      // Sparse suspended grain surrounding the portrait is deliberately separate from face data.
+      const halo=ctx.createRadialGradient(width*.5,height*.25,0,width*.5,height*.25,width*.53)
+      halo.addColorStop(0,'rgba(230,235,242,.09)');halo.addColorStop(.5,'rgba(230,235,242,.025)');halo.addColorStop(1,'rgba(255,255,255,0)')
+      ctx.fillStyle=halo;ctx.globalCompositeOperation='destination-over';ctx.fillRect(0,0,width,height);ctx.globalCompositeOperation='source-over'
+      setReady(true)
+    }
+    let request=0
+    const schedule=()=>{cancelAnimationFrame(request);request=requestAnimationFrame(draw)}
+    portrait.onload=schedule;portrait.src='/hero-portrait-studio.webp'
+    const observer=new ResizeObserver(schedule);observer.observe(canvas)
+    return()=>{cancelled=true;observer.disconnect();cancelAnimationFrame(request);portrait.onload=null}
+  },[])
+  return <><img className={'cp-portrait-source'+(ready?' cp-rendered':'')} src="/hero-portrait-studio.webp" alt="Abdul Wahab" fetchPriority="high" width="1000" height="1250"/><canvas ref={surface} className="cp-particle-portrait" aria-hidden="true"/><div className="cp-portrait-grain" aria-hidden="true"/></>
 }
 
 function Hero({go}:{go:(n:number)=>void}) {
@@ -84,8 +134,7 @@ function Hero({go}:{go:(n:number)=>void}) {
   }} onPointerLeave={()=>{face.current?.style.setProperty('--mx','0px');face.current?.style.setProperty('--my','0px')}}>
     <div className="cp-hero-backdrop" aria-hidden="true"/>
     <div className="cp-portrait" ref={face}>
-      <img src="/hero-portrait-studio.webp" alt="Abdul Wahab" fetchPriority="high" width="1000" height="1250"/>
-      <div className="cp-portrait-grain" aria-hidden="true"/>
+      <ParticlePortrait/>
     </div>
     <div className="cp-hero-index cp-fade"><span>DESIGN / DEVELOPMENT</span><span>INDEPENDENT DIGITAL CRAFT</span></div>
     <div className="cp-hero-type">
@@ -211,56 +260,70 @@ export function CinematicPortfolio(){
   const [still,setStill]=useState(motionOff)
   const [selected,setSelected]=useState<Project|null>(null)
   const [menu,setMenu]=useState(false)
-  const [direction,setDirection]=useState(1)
+  const [mobileNav,setMobileNav]=useState(false)
   const stage=useRef<HTMLElement>(null)
-  const selectedRef=useRef(scene);selectedRef.current=scene
-  const locked=useRef(0)
-  const touch=useRef<{x:number;y:number;scroll:Element|null;top:number}|null>(null)
+  const progress=useRef<HTMLDivElement>(null)
+  const activeRef=useRef(scene)
   const endIntro=useCallback(()=>setIntro(false),[])
   const change=useCallback((n:number)=>{
-    const target=limit(n);if(target===selectedRef.current){setMenu(false);return}
-    setDirection(target>selectedRef.current?1:-1);selectedRef.current=target;setScene(target);setMenu(false)
+    const target=limit(n);setMenu(false)
+    document.getElementById(scenes[target].id)?.scrollIntoView({behavior:still?'instant':'smooth',block:'start'})
     history.replaceState(null,'',target===0?location.pathname+location.search:'#'+scenes[target].id)
-    locked.current=performance.now()+650
-  },[])
-  useEffect(()=>{const onHash=()=>{setDirection(readScene()>=selectedRef.current?1:-1);setScene(readScene());setIntro(false)};window.addEventListener('hashchange',onHash);return()=>window.removeEventListener('hashchange',onHash)},[])
-  useEffect(()=>{const m=matchMedia('(prefers-reduced-motion: reduce)');const update=()=>{setStill(m.matches);if(m.matches)setIntro(false)};m.addEventListener('change',update);return()=>m.removeEventListener('change',update)},[])
+  },[still])
   useEffect(()=>{
-    const el=stage.current!
-    const scrollable=(target:EventTarget|null)=>target instanceof Element?target.closest('.cp-content'):null
-    const gameOrDialog=(target:EventTarget|null)=>target instanceof Element&&!!target.closest('dialog,[data-game]')
-    const wheel=(e:WheelEvent)=>{
-      if(intro||selected||menu)return
-      if(gameOrDialog(e.target))return
-      const dy=e.deltaY||e.deltaX;if(Math.abs(dy)<8)return
-      const sc=scrollable(e.target);if(sc&&sc.scrollHeight>sc.clientHeight+2&&((dy>0&&sc.scrollTop+sc.clientHeight<sc.scrollHeight-2)||(dy<0&&sc.scrollTop>2)))return
-      e.preventDefault();if(performance.now()<locked.current)return;change(selectedRef.current+(dy>0?1:-1))
+    const html=document.documentElement
+    if(intro||selected)html.classList.add('cp-scroll-locked')
+    else html.classList.remove('cp-scroll-locked')
+    return()=>html.classList.remove('cp-scroll-locked')
+  },[intro,selected])
+  useEffect(()=>{
+    const m=matchMedia('(prefers-reduced-motion: reduce)')
+    const update=()=>{setStill(m.matches);if(m.matches)setIntro(false)}
+    m.addEventListener('change',update);return()=>m.removeEventListener('change',update)
+  },[])
+  useEffect(()=>{
+    const m=matchMedia('(max-width: 700px)');const update=()=>setMobileNav(m.matches);update()
+    m.addEventListener('change',update);return()=>m.removeEventListener('change',update)
+  },[])
+  useEffect(()=>{
+    const initial=readScene()
+    if(initial===0&&location.hash==='')window.scrollTo({top:0,behavior:'instant'})
+    if(initial!==0)requestAnimationFrame(()=>document.getElementById(scenes[initial].id)?.scrollIntoView({block:'start',behavior:'instant'}))
+    const onHash=()=>{setIntro(false);document.getElementById(scenes[readScene()].id)?.scrollIntoView({block:'start',behavior:motionOff()?'instant':'smooth'})}
+    window.addEventListener('hashchange',onHash);return()=>window.removeEventListener('hashchange',onHash)
+  },[])
+  useEffect(()=>{
+    const sections=Array.from(stage.current?.querySelectorAll<HTMLElement>('.cp-flow-section')??[])
+    if(!sections.length)return
+    const observed=new IntersectionObserver(entries=>{
+      for(const entry of entries)if(entry.isIntersecting){entry.target.classList.add('cp-entered');observed.unobserve(entry.target)}
+    },{threshold:.01,rootMargin:'0px 0px 16% 0px'})
+    sections.forEach(s=>{if(!s.classList.contains('cp-entered'))observed.observe(s)})
+    let raf=0
+    const update=()=>{
+      raf=0;const y=window.scrollY,vh=window.innerHeight
+      const doc=document.documentElement
+      const fraction=y/Math.max(1,doc.scrollHeight-vh)
+      progress.current?.style.setProperty('--cp-progress',String(Math.max(0,Math.min(1,fraction))))
+      let index=0
+      for(let i=0;i<sections.length;i++){if(sections[i].getBoundingClientRect().top<vh*.42)index=i}
+      if(y>0&&y+vh>=doc.scrollHeight-5)index=sections.length-1
+      if(index!==activeRef.current){activeRef.current=index;setScene(index)}
+      const hero=sections[0];const p=Math.min(1,y/Math.max(1,hero.offsetHeight))
+      hero.style.setProperty('--cp-hero-scroll',String(still?0:p))
     }
-    const key=(e:KeyboardEvent)=>{
-      if(intro||selected||menu||e.defaultPrevented||gameOrDialog(e.target))return
-      if(['ArrowDown','ArrowRight','PageDown','ArrowUp','ArrowLeft','PageUp','Home','End'].includes(e.key)){
-        e.preventDefault()
-        const n=e.key==='Home'?0:e.key==='End'?scenes.length-1:selectedRef.current+(['ArrowDown','ArrowRight','PageDown'].includes(e.key)?1:-1)
-        change(n)
-      }
-    }
-    const start=(e:TouchEvent)=>{if(intro||selected||menu||gameOrDialog(e.target)){touch.current=null;return}const scroll=scrollable(e.target);touch.current={x:e.touches[0].clientX,y:e.touches[0].clientY,scroll,top:scroll?.scrollTop??0}}
-    const end=(e:TouchEvent)=>{if(!touch.current||performance.now()<locked.current)return;const a=touch.current;touch.current=null;if(a.scroll&&Math.abs(a.scroll.scrollTop-a.top)>5)return;const dx=a.x-e.changedTouches[0].clientX,dy=a.y-e.changedTouches[0].clientY;if(Math.max(Math.abs(dx),Math.abs(dy))<45)return;change(selectedRef.current+((Math.abs(dy)>Math.abs(dx)?dy:dx)>0?1:-1))}
-    el.addEventListener('wheel',wheel,{passive:false});el.addEventListener('touchstart',start,{passive:true});el.addEventListener('touchend',end,{passive:true});window.addEventListener('keydown',key)
-    return()=>{el.removeEventListener('wheel',wheel);el.removeEventListener('touchstart',start);el.removeEventListener('touchend',end);window.removeEventListener('keydown',key)}
-  },[intro,selected,menu,change])
-  const [mobileNav,setMobileNav]=useState(false)
-  useEffect(()=>{const m=matchMedia('(max-width: 700px)');const update=()=>setMobileNav(m.matches);update();m.addEventListener('change',update);return()=>m.removeEventListener('change',update)},[])
-  const content=[<Hero go={change}/>,<About go={change}/>,<Capabilities/>,<ProjectGallery open={setSelected} still={still}/>,<PixelLab/>,<PrivateWork go={change}/>,<Contact/>][scene]
-  return <div className={'cp-app'+(still?' cp-still':'')+(intro?' cp-opening':'')} >
+    const listener=()=>{if(!raf)raf=requestAnimationFrame(update)}
+    update();window.addEventListener('scroll',listener,{passive:true});window.addEventListener('resize',listener)
+    return()=>{observed.disconnect();cancelAnimationFrame(raf);window.removeEventListener('scroll',listener);window.removeEventListener('resize',listener)}
+  },[still,intro])
+  const content=[<Hero go={change}/>,<About go={change}/>,<Capabilities/>,<ProjectGallery open={setSelected} still={still}/>,<PixelLab/>,<PrivateWork go={change}/>,<Contact/>]
+  return <div className={'cp-app cp-flow'+(still?' cp-still':'')+(intro?' cp-opening':'')}>
     <div className="cp-stage" inert={intro||selected!==null}>
-      <header className="cp-header"><button className="cp-brand" onClick={()=>change(0)}>ABDUL WAHAB<span>.</span></button><nav aria-label="Portfolio sections" className={'cp-nav'+(menu?' cp-nav-open':'')} inert={mobileNav&&!menu}>{scenes.map((s,i)=><button key={s.id} aria-current={scene===i?'page':undefined} onClick={()=>change(i)}>{s.name}</button>)}</nav><button className="cp-menu" onClick={()=>setMenu(!menu)} aria-expanded={menu} aria-label={menu?'Close navigation':'Open navigation'}>{menu?'CLOSE ×':'MENU ≡'}</button></header>
-      <div className="cp-top-progress"><i style={{width:(scene+1)/scenes.length*100+'%'}}/></div>
-      <main className="cp-main" ref={stage} aria-label={scenes[scene].name}>
-        <section key={scene} className="cp-scene" style={{'--direction':direction} as CSSProperties}>{content}</section>
-        <div className="cp-cut" key={'cut-'+scene} aria-hidden="true"/>
+      <header className="cp-header"><button className="cp-brand" onClick={()=>change(0)}>ABDUL WAHAB<span>.</span></button><nav aria-label="Portfolio sections" className={'cp-nav'+(menu?' cp-nav-open':'')} inert={mobileNav&&!menu}>{scenes.map((s,i)=><button key={s.id} aria-current={scene===i?'page':undefined} onClick={()=>change(i)}>{s.name}</button>)}</nav><button className="cp-menu" onClick={()=>setMenu(!menu)} aria-expanded={menu} aria-label={menu?'Close navigation':'Open navigation'}>{menu?'CLOSE ×':'MENU ≡'}</button><div ref={progress} className="cp-top-progress"><i/></div></header>
+      <main className="cp-main" ref={stage} aria-label="Portfolio">
+        {scenes.map((s,i)=><section id={s.id} key={s.id} className={'cp-flow-section cp-flow-'+s.id+(i===0?' cp-entered':'')} aria-label={s.name}>{content[i]}</section>)}
       </main>
-      <footer className="cp-footer"><div className="cp-scene-counter"><b>{pad(scene+1)}</b><span>/ {pad(scenes.length)}</span></div><div className="cp-footer-middle">{scenes[scene].name.toUpperCase()} <i/> SWIPE TO EXPLORE</div><div className="cp-controls"><button className="cp-motion" title="Toggle motion" aria-label={still?'Enable motion':'Pause motion'} aria-pressed={still} onClick={()=>setStill(!still)}>{still?'▶':'Ⅱ'}</button><button onClick={()=>change(scene-1)} aria-label="Previous scene" disabled={scene===0}>↑</button><button onClick={()=>change(scene+1)} aria-label="Next scene" disabled={scene===scenes.length-1}>↓</button></div></footer>
+      <footer className="cp-footer"><div className="cp-scene-counter">© {new Date().getFullYear()} ABDUL WAHAB</div><div className="cp-footer-middle">DESIGNED &amp; DEVELOPED IN PAKISTAN</div><div className="cp-controls"><button className="cp-motion" title="Toggle motion" aria-label={still?'Enable motion':'Pause motion'} aria-pressed={still} onClick={()=>setStill(!still)}>{still?'▶':'Ⅱ'}</button><button onClick={()=>change(0)} aria-label="Back to top">↑</button></div></footer>
     </div>
     {intro&&<Intro finish={endIntro}/>}
     {selected&&<CaseModal project={selected} close={()=>setSelected(null)}/>}
