@@ -1,6 +1,7 @@
 # Abdul Wahab
 
-[Personal portfolio](https://abdul-wahab-portfolio-lovat.vercel.app/) built with React, TypeScript and Vite.
+This branch contains the interactive portfolio built in React, TypeScript and Vite.
+The site runs without API keys, a database or a backend.
 
 ## Run locally
 
@@ -11,25 +12,23 @@ npm ci
 npm run dev
 ```
 
-## Build and verify
+## Build
 
 ```sh
 npm run build
 npm run preview
 ```
 
-The build runs TypeScript checks and produces a static site in `dist/`. No API keys, backend, database or authentication are required. Vercel uses the Vite preset and repository root.
+The build runs TypeScript checks and produces a static site in `dist/`.
 
-## Current experience
+## Design
 
-The viewport is fixed while the native, invisible scroll-snap track controls eleven cinematic chapters. Mouse wheel, touch, keyboard, chapter navigation and previous/next controls change the content instead of visibly scrolling the page. The active chapter and its outgoing transition are the only rendered scenes. The live site uses CSS transform and opacity animation instead of continuous WebGL rendering or custom smooth-scroll loops.
-
-- `src/components/FixedExperience.tsx` implements scene navigation and content.
-- `src/styles/fixed.css` contains the scene layouts and transitions.
-- `src/content.ts` contains the journey, skills, public project descriptions and links.
-- Motion can be paused; the user's reduced-motion setting is respected.
-- Project artwork is illustrative. The travel preview is a concept, while finance and lead research use sample data.
+- Tap the spiral notebook to turn a page. Drag the hanging cord or press Enter on it to change the theme. The toolbar can pause motion. The site respects the system reduced-motion preference.
+- Hover over a door or focus it with Tab for the service list. Click or tap to enter. Each room has a direct hash link. Use Back to the doors, the browser Back button or Escape to leave a room.
+- The story follows dated project milestones. Update the dates in `src/reel/Story.tsx` as new work is added.
+- Edit the public project descriptions and URLs in `src/content.ts`. The order, roles, room labels and private workflow descriptions live in `src/reel/rooms.ts`.
+- The portrait is a generated adaptation of the existing studio portrait. The travel image is a concept preview. The finance and lead tools show sample data. Client work uses illustrative diagrams.
 
 ## Browser checks
 
-Navigate forward and backward with wheel or swipe, click the chapter navigation and open/close project details. Test mobile viewport layouts, keyboard navigation, toolkit selections and reduced-motion mode. The viewport chrome should remain fixed and no ordinary page scrolling should be visible.
+Check the landing page at phone, tablet and desktop widths. Try a page flip, a short pull, a long pull and keyboard activation. Check each room, project notes, direct links, mobile menu, browser history and the copy email action. Repeat with reduced motion enabled.
