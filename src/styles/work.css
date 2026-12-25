@@ -93,9 +93,9 @@
 .primary-phone { right: 4%; top: 4%; background: #182a24; color: #f1f1eb; transform: rotate(10deg) }
 .expense { padding-top: .52em; display: flex; align-items: center; gap: .7em; border-top: 1px solid #89968944 }
 .expense::before { content: ''; border-radius: 50%; width: 1.6em; height: 1.6em; background: #95ac95 }
-.expense:nth-last-child(2)::before { background: #e6caa0 }
+.expense:nth-last-child(2)::before { background: #e9bbbb }
 .expense:last-child::before { background: #90a3bb }
-.pie { display: grid; place-items: center; border-radius: 50%; aspect-ratio: 1; margin: .45em 1em 1em; background: conic-gradient(#a9bbab 0 40%,#e6caa0 40% 70%,#90a3bb 70% 100%) }
+.pie { display: grid; place-items: center; border-radius: 50%; aspect-ratio: 1; margin: .45em 1em 1em; background: conic-gradient(#a9bbab 0 40%,#e9bbbb 40% 70%,#90a3bb 70% 100%) }
 .pie div { display: grid; place-items: center; width: 73%; height: 73%; border-radius: 50%; background: #f1f1eb; font-weight: 600 }
 .spark-line { stroke-dasharray: 1; stroke-dashoffset: 0 }
 .lead-board { display: grid; grid-template-columns: 26% 1fr; font-size: min(1.6cqw, 2.17cqh); transform: rotateX(7deg) rotateZ(4deg) rotateY(8deg); background: #f3f3f6 }

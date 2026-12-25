@@ -2,7 +2,7 @@
   --ink: #0d1010;
   --white: #eae8e1;
   --muted: #9a9b94;
-  --gold: #d4bb8c;
+  --gold: #ec4b50;
   --line: #eae8e126;
   --serif: 'Instrument Serif', 'Times New Roman', serif;
   --sans: 'DM Sans Variable', Arial, sans-serif;
@@ -62,7 +62,7 @@ dialog::backdrop { background: #080909e6 }
 .primary svg, .contact-link svg { transition: transform .55s var(--ease) }
 .primary:is(:hover,:focus-visible) { background: var(--white) }
 .primary:hover svg { transform: rotate(90deg) }
-.contact-link { gap: .72rem; height: 2.96rem; padding-inline: 1.4rem; border: 1px solid #d4bb8c80; font-size: .94rem; font-weight: 480 }
+.contact-link { gap: .72rem; height: 2.96rem; padding-inline: 1.4rem; border: 1px solid #ec4b5080; font-size: .94rem; font-weight: 480 }
 .contact-link svg { width: .92rem; color: var(--gold) }
 .contact-link:is(:hover,[aria-current]) { background: var(--gold); border-color: var(--gold); color: var(--ink) }
 .contact-link:is(:hover,[aria-current]) svg { color: var(--ink); transform: rotate(90deg) }
