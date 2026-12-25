@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://abdul-wahab-reel-portfolio.vercel.app/sitemap.xml
