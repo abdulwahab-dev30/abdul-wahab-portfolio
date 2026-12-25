@@ -1,5 +1,2 @@
-import { FixedExperience } from './components/FixedExperience'
-
-export function App() {
-  return <FixedExperience/>
-}
+import { CinematicPortfolio } from './components/CinematicPortfolio'
+export function App() { return <CinematicPortfolio/> }

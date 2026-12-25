@@ -3,7 +3,7 @@ import '@fontsource/instrument-serif/latin-400-italic.css'
 import '@fontsource-variable/dm-sans/wght.css'
 import './styles/base.css'
 import './styles/work.css'
-import './styles/fixed.css'
+import './styles/cinematic.css'
 import { App } from './App'
 
 createRoot(document.getElementById('root')!).render(<App />)
