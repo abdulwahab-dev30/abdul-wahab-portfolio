@@ -15,9 +15,10 @@ const chapters = [
   {id:'work',title:'My Pakistan Trips',group:'work',theme:'dark'},
   {id:'finance',title:'My Finance',group:'work',theme:'dark'},
   {id:'lead-finder',title:'AI Lead Finder',group:'work',theme:'dark'},
+  {id:'client-work',title:'Confidential client work',group:'work',theme:'gold'},
   {id:'contact',title:'Contact',group:'contact',theme:'light'},
 ] as const
-const nav = [['Home',0],['About',1],['Toolkit',5],['Work',6],['Contact',9]] as const
+const nav = [['Home',0],['About',1],['Toolkit',5],['Work',6],['Contact',10]] as const
 const clamp=(n:number)=>Math.max(0,Math.min(chapters.length-1,n))
 const hashIndex=()=>clamp(Math.max(0,chapters.findIndex(x=>x.id===location.hash.slice(1))))
 const motionPreference=()=>matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -33,27 +34,57 @@ function Words({text, className=''}:{text:string;className?:string}) {
 }
 
 function Identity({go}:{go:(n:number)=>void}) {
-  return <div className="hero-film">
-    <div className="hero-halo" aria-hidden="true"/>
-    <div className="hero-outline" aria-hidden="true"><span/><span/><span/></div>
-    <div className="hero-brand-mark" aria-hidden="true"><Monogram/></div>
-    <p className="scene-kicker hero-kicker in-rise">Full-stack developer · Pakistan</p>
-    <h1 className="hero-headline"><Words text="abdul"/><Words text="wahab." className="hero-second"/></h1>
-    <p className="hero-tagline in-rise">I design and build meaningful digital experiences.</p>
-    <div className="hero-cta in-rise"><button className="film-link" onClick={()=>go(6)}>Explore my work</button></div>
+  return <div className="hero-film editorial-hero">
+    <picture className="hero-picture" aria-hidden="true">
+      <source media="(max-width: 760px)" srcSet="/hero-mobile.webp"/>
+      <img src="/hero-editorial.webp" fetchPriority="high" alt="" width="1600" height="900"/>
+    </picture>
+    <div className="hero-image-overlay" aria-hidden="true"/>
+    <div className="hero-image-index" aria-hidden="true"><span>INDEPENDENT DEVELOPMENT</span><span>PAKISTAN · REMOTE</span></div>
+    <div className="editorial-copy">
+      <p className="scene-kicker editorial-name in-rise">Abdul Wahab <span>·</span> Full-stack developer</p>
+      <h1 className="editorial-title"><Words text="Engineering"/><Words text="digital"/><Words text="experiences." className="editorial-serif"/></h1>
+      <p className="editorial-tagline in-rise">From thoughtful interfaces to the systems that bring them to life.</p>
+      <div className="editorial-actions in-rise"><button className="editorial-button" onClick={()=>go(6)}>Explore my work <span>↗</span></button><button className="film-link" onClick={()=>go(1)}>My approach</button></div>
+    </div>
   </div>
 }
 
 function Statement() {
-  return <div className="statement-film">
-    <p className="scene-kicker in-rise">My approach</p>
-    <div className="statement-graphic" aria-hidden="true"><span/><span/><span/></div>
-    <h2 className="statement-title">
-      <Words text="Making"/><Words text="the complex" className="statement-mid"/><Words text="feel simple." className="serif-accent"/>
-    </h2>
-    <p className="scene-description in-rise">From the first interaction to the logic behind it.</p>
+  const [running,setRunning]=useState(false)
+  return <div className={'code-experience'+(running?' code-running':'')}>
+    <div className="code-grid" aria-hidden="true"/>
+    <div className="code-intro">
+      <p className="scene-kicker in-rise">The craft of development</p>
+      <h2 className="code-title"><Words text="From logic"/><Words text="to experience." className="serif-accent"/></h2>
+      <p className="code-description in-rise">Good development is invisible complexity. The interface is what people feel.</p>
+    </div>
+    <div className="code-playground">
+      <div className="code-editor" aria-label="Illustrative code for the interactive demo">
+        <div className="code-topbar"><span className="code-lights"><i/><i/><i/></span><span>index.tsx</span><span>TypeScript</span></div>
+        <div className="code-lines" aria-hidden="true">
+          {[
+            <><b>const</b> experience <i>=</i> {'{'}</>,
+            <>  intent: <em>'human'</em>,</>,
+            <>  logic: <em>'clean'</em>,</>,
+            <>  motion: <em>'purposeful'</em>,</>,
+            <>{'}'}</>,
+            <><b>render</b>(experience);</>,
+          ].map((line,n)=><div className="code-line" key={n} style={{'--line':n} as CSSProperties}><span className="code-number">{n+1}</span><code>{line}</code></div>)}
+          <div className="code-terminal"><i/><span>{running?'experience rendered':'ready to render'}</span><b>✓</b></div>
+        </div>
+      </div>
+      <div className="code-connector" aria-hidden="true"><span/><i>→</i><span/></div>
+      <div className="code-output">
+        <div className="output-top"><span>LIVE PREVIEW</span><span className="output-status">{running?'RENDERED':'INPUT'}</span></div>
+        <div className="output-orbit" aria-hidden="true"><i/><i/><i/><i/><i/><i/><div className="output-core"><span>{running?'✓':'{}'}</span></div></div>
+        <div className="output-copy"><span>{running?'Built to feel effortless.':'Logic becomes experience.'}</span><small>{running?'Interaction composed':'Awaiting execution'}</small></div>
+      </div>
+      <button className="run-demo" onClick={()=>setRunning(!running)} aria-pressed={running}><i>{running?'↺':'▶'}</i>{running?'Reset demo':'Run the experience'}</button>
+    </div>
   </div>
 }
+
 const journeyWords=[
   ['It began with','visual','development.'],
   ['Then came','full-stack','engineering.'],
@@ -75,22 +106,27 @@ function Journey({index}:{index:number}) {
   </div>
 }
 
+const skillShort=['No-code','Frontend','Mobile','Backend','Integrations','Deployment']
+const skillHighlights=['Bubble · Webflow','React · TypeScript','Flutter · React Native','SQL · PostgreSQL','Stripe · APIs','Git · Vercel']
 function Toolkit() {
   const [active,setActive]=useState(0)
   const [name,tech,service]=skills[active]
-  return <div className="toolkit-film">
-    <p className="scene-kicker in-rise">What I work with</p>
-    <h2 className="toolkit-film-title"><Words text="Toolkit."/></h2>
-    <div className="toolkit-discipline" key={active}>
-      <div className="toolkit-fan" aria-hidden="true">
-        {tech.split(', ').map((item,i,items)=><div className="tool-card" key={item} style={{'--angle':((i-(items.length-1)/2)*11)+'deg','--offset':((i-(items.length-1)/2)*42)+'%','--order':i,'--card-tone':i%2===0?'#0d1010':'#d4bb8c','--card-ink':i%2===0?'#eae8e1':'#0d1010'} as CSSProperties}><span>{item}</span><small>{name}</small></div>)}
-      </div>
-      <p className="toolkit-text">{tech}</p><p className="toolkit-service">{service}</p>
+  return <div className="skill-matrix">
+    <div className="skill-matrix-header">
+      <div className="skill-matrix-intro"><p className="scene-kicker in-rise">Capabilities / Technical stack</p><h2 className="skill-matrix-title"><Words text="Built with"/><Words text="expertise." className="serif-accent"/></h2></div>
+      <div className="senior-mark in-rise"><b>Senior</b><span>Bubble.io developer</span></div>
     </div>
-    <div className="toolkit-picks" role="group" aria-label="Technical disciplines">{skills.map(([n],i)=><button key={n} onClick={()=>setActive(i)} aria-pressed={active===i}>{n}</button>)}</div>
+    <div className="skill-matrix-content">
+      <div className="matrix-categories" role="group" aria-label="Technical skill categories">{skills.map(([n],i)=><button key={n} className="matrix-choice" onClick={()=>setActive(i)} aria-pressed={active===i}><span className="matrix-number">0{i+1}</span><span><strong>{skillShort[i]}</strong><small>{skillHighlights[i]}</small></span><i aria-hidden="true">+</i></button>)}</div>
+      <div className="matrix-panel" key={active}>
+        <div className="matrix-panel-header"><span>Skillset</span><span>0{active+1} / 06</span></div>
+        <h3>{name}</h3>
+        <div className="matrix-skills">{tech.split(', ').map((t,i)=><div className={'matrix-tool'+(t==='Bubble.io'?' senior-tool':'')} key={t} style={{'--n':i} as CSSProperties}><span>{t}</span>{t==='Bubble.io'&&<small>Senior</small>}</div>)}</div>
+        <p className="matrix-service">{service}</p>
+      </div>
+    </div>
   </div>
 }
-
 function CaseStudy({project,onClose}:{project:Project;onClose:()=>void}) {
   const ref=useRef<HTMLDialogElement>(null)
   useEffect(()=>{const dialog=ref.current!;dialog.showModal();return()=>{if(dialog.open)dialog.close()}},[])
@@ -109,16 +145,56 @@ function CaseStudy({project,onClose}:{project:Project;onClose:()=>void}) {
   </dialog>
 }
 
+const projectCapabilities = {
+  travel:['Tour discovery','Content management','WhatsApp enquiries'],
+  finance:['Account tracking','CSV imports','Android experience'],
+  leads:['Batch research','Public source tracking','CSV exports'],
+} as const
 function ProjectFilm({index,open}:{index:number;open:(p:Project)=>void}) {
   const project=projects[index-6]
-  return <div className={'project-film project-'+project.id}>
+  const [mode,setMode]=useState<'preview'|'engineering'>('preview')
+  const [front,...rest]=project.stack
+  return <div className={'project-film case-film project-'+project.id}>
     <div className="project-wash" aria-hidden="true"/>
-    <div className="project-film-top in-rise"><span>Selected projects</span><span>{project.kind}</span></div>
-    <h2 className="project-film-title"><Words text={project.name}/></h2>
-    <button className="film-preview" onClick={()=>open(project)} aria-haspopup="dialog" aria-label={'Open '+project.name}>
-      <Preview project={project}/><span className="film-preview-button" aria-hidden="true">+</span>
-    </button>
-    <div className="project-film-info in-rise"><p>{project.summary}</p><span>{project.stack.join(' · ')}</span><button className="filled" onClick={()=>open(project)} aria-haspopup="dialog">View project</button></div>
+    <div className="case-film-header">
+      <div className="case-kicker in-rise"><span>Selected work</span><span>0{index-5} / 03</span></div>
+      <h2 className="case-film-title"><Words text={project.name}/></h2>
+      <p className="case-film-kind in-rise">{project.kind} · Full-stack development</p>
+    </div>
+    <div className="case-film-stage">
+      <div className="case-stage-tabs" role="group" aria-label="Project preview modes"><button aria-pressed={mode==='preview'} onClick={()=>setMode('preview')}>Experience</button><button aria-pressed={mode==='engineering'} onClick={()=>setMode('engineering')}>Engineering</button></div>
+      {mode==='preview'?<button className="case-film-preview" aria-haspopup="dialog" onClick={()=>open(project)} aria-label={'Open '+project.name}><Preview project={project}/><span className="case-view-label"><span>Open case study</span><b>↗</b></span></button>:
+      <div className="engineering-view">
+        <div className="engineering-board"><span className="engineering-title">Technical stack</span><div className="engineering-nodes"><div className="engineering-hub"><b>{front}</b><small>Frontend</small></div><span className="engineering-link"/><div className="engineering-children">{rest.map((tech,i)=><div className="engineering-node" style={{'--n':i} as CSSProperties} key={tech}><b>{tech}</b></div>)}</div></div><p>{project.contribution}</p></div>
+      </div>}
+    </div>
+    <div className="case-film-bottom in-rise">
+      <div className="case-film-summary">
+        <div className="capabilities">{projectCapabilities[project.id].map(c=><span key={c}>{c}</span>)}</div>
+        <p>{project.summary}</p>
+      </div>
+      <div className="case-film-actions"><button className="filled" onClick={()=>open(project)} aria-haspopup="dialog">Case study</button><a href={project.url} target="_blank" rel="noreferrer" className="case-site-link">Visit site ↗</a></div>
+    </div>
+  </div>
+}
+function ConfidentialWork({go}:{go:(n:number)=>void}) {
+  return <div className="confidential-film">
+    <div className="confidential-copy">
+      <p className="scene-kicker in-rise">Confidential client work</p>
+      <h2 className="confidential-title"><Words text="Beyond the"/><Words text="public work." className="serif-accent"/></h2>
+      <p className="confidential-description in-rise">Much of my professional development work is confidential, so I don’t publish client names, screenshots or proprietary details here.</p>
+      <p className="confidential-detail in-rise">I’m happy to discuss my role, technical approach, and approved examples during an interview.</p>
+      <button className="confidential-cta" onClick={()=>go(10)}>Let’s discuss my experience <span>↗</span></button>
+    </div>
+    <div className="confidential-visual" aria-hidden="true">
+      <div className="confidential-document doc-back"/><div className="confidential-document doc-mid"/>
+      <div className="confidential-document doc-front">
+        <span className="document-heading">PRIVATE • CLIENT WORK</span>
+        <svg viewBox="0 0 80 80" className="document-lock" fill="none"><rect x="14" y="34" width="52" height="39" rx="5" stroke="currentColor" strokeWidth="2"/><path d="M25 34V24a15 15 0 0 1 30 0v10" stroke="currentColor" strokeWidth="2"/><circle cx="40" cy="52" r="4" fill="currentColor"/><path d="M40 56v7" stroke="currentColor" strokeWidth="2"/></svg>
+        <div className="document-bars"><i/><i/><i/></div>
+        <span>DETAILS DISCUSSED WITH PERMISSION</span>
+      </div>
+    </div>
   </div>
 }
 function Contact({go}:{go:(n:number)=>void}) {
@@ -246,7 +322,7 @@ export function FixedExperience(){
   function scene(index:number,leaving:boolean){
     return <section key={leaving?'old-'+frame.serial:'new-'+frame.serial} className={'film-scene theme-'+chapters[index].theme+(leaving?' scene-leaving':' scene-entering')+(frame.dir<0?' reverse':'')} aria-hidden={leaving} inert={leaving}>
       <div className="scene-scroll">
-        {index===0?<Identity go={go}/>:index===1?<Statement/>:index<=4?<Journey index={index}/>:index===5?<Toolkit/>:index<=8?<ProjectFilm index={index} open={setOpened}/>:<Contact go={go}/>}
+        {index===0?<Identity go={go}/>:index===1?<Statement/>:index<=4?<Journey index={index}/>:index===5?<Toolkit/>:index<=8?<ProjectFilm index={index} open={setOpened}/>:index===9?<ConfidentialWork go={go}/>:<Contact go={go}/>}
       </div>
     </section>
   }
@@ -259,7 +335,7 @@ export function FixedExperience(){
       <header className="film-header">
         <button className="film-logo" aria-label="Back to home" onClick={()=>go(0)}><Monogram/></button>
         <nav className="film-nav" aria-label="Main navigation">{nav.map(([name,i])=><a key={name} href={'#'+chapters[i].id} aria-current={chapters[i].group===chapter.group?'page':undefined} onClick={e=>{e.preventDefault();go(i)}}>{name}</a>)}</nav>
-        <div className="film-header-right"><button className="film-link contact-nav" onClick={()=>go(9)}>Let’s talk</button><button className="film-menu" onClick={()=>setMenu(!menu)} aria-label={menu?'Close menu':'Open menu'} aria-expanded={menu}><span/><span/></button></div>
+        <div className="film-header-right"><button className="film-link contact-nav" onClick={()=>go(10)}>Let’s talk</button><button className="film-menu" onClick={()=>setMenu(!menu)} aria-label={menu?'Close menu':'Open menu'} aria-expanded={menu}><span/><span/></button></div>
       </header>
       {menu&&<div className="film-menu-panel"><nav aria-label="Mobile navigation">{nav.map(([name,i])=><a key={name} href={'#'+chapters[i].id} onClick={e=>{e.preventDefault();go(i)}}>{name}</a>)}</nav></div>}
       <nav className="chapter-ticks" aria-label="Chapters">{chapters.map((c,i)=><button key={c.id} aria-label={c.title} aria-current={frame.active===i?'step':undefined} onClick={()=>go(i)}><i/></button>)}</nav>

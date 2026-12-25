@@ -22,7 +22,7 @@ The build runs TypeScript checks and produces a static site in `dist/`. No API k
 
 ## Current experience
 
-The viewport is fixed while the native, invisible scroll-snap track controls ten cinematic chapters. Mouse wheel, touch, keyboard, chapter navigation and previous/next controls change the content instead of visibly scrolling the page. The active chapter and its outgoing transition are the only rendered scenes. The live site uses CSS transform and opacity animation instead of continuous WebGL rendering or custom smooth-scroll loops.
+The viewport is fixed while the native, invisible scroll-snap track controls eleven cinematic chapters. Mouse wheel, touch, keyboard, chapter navigation and previous/next controls change the content instead of visibly scrolling the page. The active chapter and its outgoing transition are the only rendered scenes. The live site uses CSS transform and opacity animation instead of continuous WebGL rendering or custom smooth-scroll loops.
 
 - `src/components/FixedExperience.tsx` implements scene navigation and content.
 - `src/styles/fixed.css` contains the scene layouts and transitions.

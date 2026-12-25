@@ -25,12 +25,12 @@ export const journey = [
 ]
 
 export const skills = [
-  ['Frontend', 'React, TypeScript, Vite, Tailwind CSS', 'Responsive websites, accessible interfaces and dashboards.'],
-  ['Backend', 'Supabase, PostgreSQL, Python, FastAPI', 'Data models, access controls and APIs for web and mobile apps.'],
-  ['Mobile', 'Flutter, Dart, Capacitor, Firebase', 'Mobile interfaces, onboarding flows and push notifications.'],
-  ['No-code', 'Bubble.io, Webflow', 'Custom business workflows, client portals and content-managed sites.'],
-  ['Integrations', 'REST APIs, Stripe, QuickBooks, Google Calendar', 'Connected payments, invoicing and scheduling workflows.'],
-  ['Tools', 'Git, GitHub, Vercel, Cloudinary, GA4', 'Version control, deployment, media delivery and analytics.'],
+  ['No-code / Low-code', 'Bubble.io, FlutterFlow, Lovable, Webflow', 'Senior Bubble.io development, workflow automation, custom web applications and rapid product development.'],
+  ['Frontend', 'React, TypeScript, JavaScript, Vite, Tailwind CSS', 'Responsive, interactive websites, accessible interfaces and dashboards.'],
+  ['Mobile', 'Flutter, Dart, React Native, Android Studio, Capacitor, Firebase', 'Cross-platform mobile development, onboarding flows, push notifications and app packaging.'],
+  ['Backend / Data', 'SQL, PostgreSQL, Supabase, Python, FastAPI, REST APIs', 'Data models, authentication, access controls and APIs for web and mobile applications.'],
+  ['Integrations', 'Stripe, QuickBooks, Google Calendar, REST APIs', 'Connected payments, invoicing, scheduling and third-party workflows.'],
+  ['Tools / Deployment', 'Git, GitHub, Vercel, Cloudinary, GA4', 'Version control, deployment, media delivery and analytics.'],
 ] as const
 
 export const projects = [
