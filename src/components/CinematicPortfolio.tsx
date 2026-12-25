@@ -35,7 +35,7 @@ function Intro({finish}:{finish:()=>void}) {
       const glyph=document.createElement('canvas');glyph.width=w;glyph.height=h
       const g=glyph.getContext('2d',{willReadFrequently:true})!
       g.font='900 '+Math.min(w*.15,h*.18)+'px Arial, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillStyle='white'
-      g.fillText('PORTFOLIO',w/2,h/2,w*.88)
+      g.fillText('ABDUL WAHAB',w/2,h/2,w*.88)
       const data=g.getImageData(0,0,w,h).data;points=[]
       const stride=w<600?3:5
       for(let y=0;y<h;y+=stride)for(let x=0;x<w;x+=stride)if(data[(y*w+x)*4+3]>100){
@@ -126,45 +126,44 @@ function ParticlePortrait(){
 
 function Hero({go}:{go:(n:number)=>void}) {
   const face=useRef<HTMLDivElement>(null)
-  return <div className="cp-hero" onPointerMove={e=>{
+  return <div className="cp-hero ed-hero" onPointerMove={e=>{
     if(e.pointerType!=='mouse'||motionOff())return
     const box=e.currentTarget.getBoundingClientRect()
-    face.current?.style.setProperty('--mx', ((e.clientX-box.left)/box.width-.5)*16+'px')
-    face.current?.style.setProperty('--my', ((e.clientY-box.top)/box.height-.5)*10+'px')
+    face.current?.style.setProperty('--mx', ((e.clientX-box.left)/box.width-.5)*22+'px')
+    face.current?.style.setProperty('--my', ((e.clientY-box.top)/box.height-.5)*16+'px')
   }} onPointerLeave={()=>{face.current?.style.setProperty('--mx','0px');face.current?.style.setProperty('--my','0px')}}>
     <div className="cp-hero-backdrop" aria-hidden="true"/>
-    <div className="cp-portrait" ref={face}>
-      <ParticlePortrait/>
+    <div className="ed-hero-slash ed-hero-slash-top" aria-hidden="true"/>
+    <div className="ed-hero-slash ed-hero-slash-bottom" aria-hidden="true"/>
+    <div className="cp-portrait ed-portrait" ref={face}><ParticlePortrait/></div>
+    <div className="ed-hero-index cp-fade"><span>[ 001 ]</span><i/></div>
+    <div className="cp-hero-type ed-hero-copy">
+      <h1 className="ed-display ed-hero-heading" aria-label="Building what's next."><span className="ed-word-mask"><span>BUILDING</span></span><span className="ed-word-mask"><span>WHAT’S NEXT<span className="ed-red">.</span></span></span></h1>
+      <p className="ed-role cp-fade">FULL-STACK DEVELOPER <b>/</b> SENIOR BUBBLE DEVELOPER</p>
+      <button className="ed-hero-cta cp-fade" onClick={()=>go(3)}>SELECTED WORK <b>→</b></button>
     </div>
-    <div className="cp-hero-index cp-fade"><span>DESIGN / DEVELOPMENT</span><span>INDEPENDENT DIGITAL CRAFT</span></div>
-    <div className="cp-hero-type">
-      <Label>FULL-STACK DEVELOPER · PAKISTAN</Label>
-      <h1 aria-label="Abdul Wahab portfolio" className="cp-hero-title">{'PORTFOLIO'.split('').map((l,i)=><span key={i} aria-hidden="true" style={{'--letter':i} as CSSProperties}>{l}</span>)}</h1>
-      <div className="cp-hero-caption cp-fade"><div><strong>Abdul Wahab</strong><span>Full-stack developer / Senior Bubble.io</span></div><button className="cp-arrow-link" onClick={()=>go(1)}>Discover my work <b>↘</b></button></div>
-    </div>
+    <div className="ed-hero-footer cp-fade"><div className="ed-jump-links">{[[3,'WORK'],[1,'ABOUT'],[2,'EXPERTISE'],[6,'CONTACT']].map(([n,label],i)=><button key={label} onClick={()=>go(Number(n))}><span>{pad(i+1)}</span> {label}</button>)}</div><i/><button onClick={()=>go(1)}>SCROLL <b>↓</b></button></div>
   </div>
 }
-
 function About({go}:{go:(n:number)=>void}) {
   const [expanded,setExpanded]=useState<number|null>(null)
-  return <div className="cp-content cp-about">
-    <div className="cp-about-art" aria-hidden="true"><img src="/hero-portrait-studio.webp" alt="" width="1000" height="1250"/><span className="cp-coordinate">[ AW / 01 ]</span></div>
-    <div className="cp-about-copy"><Label>01 / THE DEVELOPER</Label><Headline>I BUILD<br/>DIGITAL<br/><em>EXPERIENCES.</em></Headline><p className="cp-description cp-fade">I’m Abdul Wahab, a full-stack developer and senior Bubble.io specialist. I build web and mobile applications from the first interface to the infrastructure behind it.</p>
-      <div className="cp-about-journey">{journey.map((j,i)=><div className="cp-journey-row" key={j.title} style={{'--delay':i*65+'ms'} as CSSProperties}><button onClick={()=>setExpanded(expanded===i?null:i)} aria-expanded={expanded===i}><span>{pad(i+1)}</span><strong>{j.title}</strong><b>{expanded===i?'−':'↘'}</b></button>{expanded===i&&<p>{j.description}</p>}</div>)}</div>
-      <button className="cp-arrow-link" onClick={()=>go(2)}>Explore my capabilities <b>↗</b></button>
-    </div>
+  return <div className="cp-content ed-about">
+    <div className="ed-side"><Label>01 / ABOUT</Label><Headline>ALWAYS<br/>BUILDING<span>.</span></Headline><p className="cp-description cp-fade">I'm Abdul Wahab, a full-stack developer and senior Bubble.io specialist based in Pakistan.</p></div>
+    <div className="ed-about-body"><h3 className="ed-about-statement cp-unmask">From first idea to<br/> <span>working product.</span></h3><p className="cp-description cp-fade">I build web and mobile applications from the first interface to the infrastructure behind it. I care about how a product works, how it feels and how easily it can evolve.</p><div className="cp-about-journey">{journey.map((j,i)=><div className="cp-journey-row" key={j.title} style={{'--delay':i*85+'ms'} as CSSProperties}><button onClick={()=>setExpanded(expanded===i?null:i)} aria-expanded={expanded===i}><span>{pad(i+1)}</span><strong>{j.title}</strong><b>{expanded===i?'−':'+'}</b></button>{expanded===i&&<p>{j.description}</p>}</div>)}</div><button className="cp-arrow-link" onClick={()=>go(2)}>Explore my capabilities <b>↗</b></button></div>
+    <div className="ed-about-graphic cp-fade" aria-hidden="true"><div className="ed-orbit"><i/><i/><i/><i/><span>AW</span></div><div className="ed-orbit-caption"><span>DESIGN</span><span>ENGINEER</span><span>SHIP</span></div></div>
   </div>
 }
-
+const skillNames=['NO-CODE SYSTEMS','WEB DEVELOPMENT','MOBILE APPS','BACKEND & APIS','INTEGRATIONS','TOOLS & DEPLOYMENT']
+const codeLines=['const product = {','  stack: ["React", "Flutter", "Supabase"],','  goal: "ship real, useful products"','};']
 function Capabilities(){
-  const [open,setOpen]=useState<number|null>(0)
-  return <div className="cp-content cp-capabilities">
-    <div className="cp-toolset cp-fade"><Label>02 / THE TOOLKIT</Label><div className="cp-tech-list">{[...new Set(skills.flatMap(s=>s[1].split(', ')))].map((name,i)=><span key={name} style={{'--delay':i*18+'ms'} as CSSProperties}>{name}{name==='Bubble.io'&&<i> SENIOR</i>}</span>)}</div></div>
-    <div className="cp-cap-title"><p>THE STACK IS ONLY<br/>THE BEGINNING.</p><Headline>WHAT I<br/>CAN DO<span>.</span></Headline></div>
-    <div className="cp-accordion">{skills.map(([name,tech,detail],i)=><div className={'cp-skill '+(i===open?'expanded':'')} key={name} style={{'--delay':i*60+'ms'} as CSSProperties}>
-      <button aria-expanded={i===open} aria-controls={'skill-'+i} onClick={()=>setOpen(open===i?null:i)}><span>{pad(i+1)}</span><strong>{name}</strong><b>{i===open?'−':'↘'}</b></button>
-      <div className="cp-skill-collapse" id={'skill-'+i} inert={i!==open}><div><p>{detail}</p><small>{tech}</small></div></div>
+  const [open,setOpen]=useState<number|null>(null)
+  return <div className="cp-content ed-capabilities">
+    <div className="ed-side"><Label>02 / EXPERTISE</Label><Headline>WHAT<br/>I BUILD<span>.</span></Headline><p className="cp-description cp-fade">I design, build and ship web, mobile and automation systems, from an idea to a working product.</p></div>
+    <div className="cp-accordion ed-skill-matrix">{skills.map(([name,tech,detail],i)=><div className={'cp-skill '+(i===open?'expanded':'')} key={name} style={{'--delay':i*85+'ms'} as CSSProperties}>
+      <button aria-expanded={i===open} aria-controls={'skill-'+i} onClick={()=>setOpen(open===i?null:i)}><span>{pad(i+1)}</span><strong>{skillNames[i]}</strong><small>{tech}</small><b>{i===open?'−':'+'}</b></button>
+      <div className="cp-skill-collapse" id={'skill-'+i} inert={i!==open}><div><p>{detail}</p></div></div>
     </div>)}</div>
+    <div className="ed-system cp-fade"><p className="ed-system-label">// SYSTEM OVERVIEW</p><div className="ed-diagram" aria-hidden="true"><div className="ed-node">USER</div><div className="ed-connector"><i/></div><div className="ed-node ed-node-main">APP</div><div className="ed-tree"><i/><i/><i/></div><div className="ed-node-list"><span>WEB</span><span>MOBILE</span><span>API</span></div></div><p className="ed-system-label">// BUILD (SIMPLIFIED)</p><div className="ed-code">{codeLines.map((line,i)=><div key={line} style={{'--delay':(i+1)*140+'ms'} as CSSProperties}><span>{pad(i+1)}</span><code>{line}</code></div>)}</div><div className="ed-system-status"><i/> SYSTEM ONLINE</div></div>
   </div>
 }
 function CaseModal({project,close}:{project:Project;close:()=>void}){
@@ -181,20 +180,19 @@ function ProjectGallery({open,still}:{open:(p:Project)=>void;still:boolean}){
   const enter=(p:Project)=>{
     if(opening)return
     if(still||motionOff()){open(p);return}
-    setOpening(p.id);timer.current=window.setTimeout(()=>{open(p);setOpening(null)},750)
+    setOpening(p.id);timer.current=window.setTimeout(()=>{open(p);setOpening(null)},900)
   }
-  return <div className="cp-content cp-gallery"><Label>03 / PUBLIC PROJECT ARCHIVE</Label><div className="cp-gallery-title"><Headline>SELECTED<br/>WORK<span>.</span></Headline><p className="cp-description cp-fade">Three products, three different problems. Open any project to see the experience and the engineering behind it.</p></div>
-    <div className="cp-project-grid">{projects.map((p,i)=><div className="cp-project" key={p.id} style={{'--delay':i*100+'ms'} as CSSProperties}>
-      <button className={'cp-door'+(opening===p.id?' cp-door-active':'')} onClick={()=>enter(p)} aria-label={'Open project door: '+p.name} aria-haspopup="dialog" aria-busy={opening===p.id}>
+  return <div className="cp-content ed-gallery">
+    <div className="ed-side ed-gallery-side"><Label>03 / PROJECTS</Label><Headline>SELECTED<br/>WORK<span>.</span></Headline><p className="ed-range cp-fade">01 — 03</p><p className="cp-description cp-fade">A few projects that show how I turn ideas into real, usable products.</p></div>
+    <div className="ed-project-list">{projects.map((p,i)=><article className="cp-project ed-project" key={p.id} style={{'--delay':i*140+'ms'} as CSSProperties}>
+      <div className="ed-project-copy"><span className="ed-project-index">{pad(i+1)}</span><h3>{p.name}</h3><p>{p.summary}</p><button className="ed-project-link" onClick={()=>enter(p)}>VIEW PROJECT <b>↗</b></button></div>
+      <button className={'cp-door ed-door'+(opening===p.id?' cp-door-active':'')} onClick={()=>enter(p)} aria-label={'Open project door: '+p.name} aria-haspopup="dialog" aria-busy={opening===p.id}>
         <div className="cp-door-inner"><Preview project={p}/></div>
         <div className="cp-door-panel cp-door-left" aria-hidden="true"/><div className="cp-door-panel cp-door-right" aria-hidden="true"/>
-        <div className="cp-door-face" aria-hidden="true"><span>PROJECT / {pad(i+1)}</span><b>{pad(i+1)}</b><span>OPEN CASE ↗</span></div>
-      </button>
-      <div className="cp-project-info"><div><strong>{p.name}</strong><small>{p.kind}</small></div><button onClick={()=>enter(p)} aria-label={'View '+p.name} className="cp-project-arrow">↗</button></div>
-    </div>)}</div>
+        <div className="ed-door-hint" aria-hidden="true">OPEN CASE <b>↗</b></div>
+      </button></article>)}</div>
   </div>
 }
-
 function PixelLab(){
   const surface=useRef<HTMLCanvasElement>(null)
   const [playing,setPlaying]=useState(false)
@@ -247,11 +245,11 @@ function PixelLab(){
 }
 
 function PrivateWork({go}:{go:(n:number)=>void}){
-  return <div className="cp-content cp-private"><div className="cp-private-art" aria-hidden="true"><div className="cp-lock"><svg viewBox="0 0 140 140" fill="none"><circle cx="70" cy="70" r="62"/><circle cx="70" cy="70" r="50" strokeDasharray="2 5"/><rect x="49" y="61" width="42" height="38" rx="4"/><path d="M56 61V47a14 14 0 0128 0v14M70 76v11"/></svg></div><span>RESTRICTED / CLIENT AUTHORIZATION REQUIRED</span></div><div><Label>05 / CLIENT CONFIDENTIALITY</Label><Headline>MORE THAN<br/>MEETS<br/><em>THE EYE.</em></Headline><p className="cp-description">Much of my professional development work is confidential. Client names, screenshots and proprietary details are not published here.</p><p className="cp-description">I can discuss my role, technical approach and approved examples during an interview.</p><button className="cp-arrow-link" onClick={()=>go(6)}>Discuss my experience <b>↗</b></button></div></div>
+  return <div className="cp-content ed-private"><div className="ed-side"><Label>05 / PROFESSIONAL WORK</Label><Headline>WORK<br/>UNDER NDA<span>.</span></Headline></div><div className="ed-private-copy cp-fade"><svg viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="11" y="21" width="26" height="21" rx="2"/><path d="M16 21v-7a8 8 0 0116 0v7M24 29v6"/></svg><p>Much of my professional work is confidential. Client names, screenshots and proprietary details are not published here.</p></div><div className="ed-private-copy cp-fade"><p>I can discuss my role, technical approach and approved examples during an interview.</p><button className="cp-arrow-link" onClick={()=>go(6)}>Discuss my experience <b>↗</b></button></div></div>
 }
 function Contact(){
   const [copied,setCopied]=useState(false)
-  return <div className="cp-content cp-contact"><div><Label>06 / CONTACT</Label><Headline>LET’S BUILD<br/><em>SOMETHING</em><br/>THAT LASTS<span>.</span></Headline><p className="cp-description">Have a product in mind? Let’s talk about the interface, the code and everything in between.</p><div className="cp-actions"><a className="cp-primary" href={'mailto:'+email}>Start a conversation ↗</a><a className="cp-outline" href={github} target="_blank" rel="noreferrer">GitHub ↗</a></div></div><div className="cp-contact-card"><span className="cp-label"><i/> CONNECT DIRECTLY</span><div><small>EMAIL</small><a href={'mailto:'+email}>{email}</a></div><div><small>LOCATION</small><b>Pakistan · Remote</b></div><div><small>FOCUS</small><b>Full-stack &amp; no-code engineering</b></div><button className="cp-arrow-link" aria-live="polite" onClick={async()=>{try{await navigator.clipboard.writeText(email);setCopied(true)}catch{location.href='mailto:'+email}}}>{copied?'Email copied':'Copy email'} <b>↗</b></button></div></div>
+  return <div className="cp-content ed-contact"><div><Label>06 / CONTACT</Label><h2 className="ed-display ed-contact-title cp-unmask">LET’S<br/>BUILD<span>.</span></h2></div><div className="ed-contact-details cp-fade"><p className="cp-description">Have a project in mind? Let's talk and make it real.</p><a className="ed-contact-email" href={'mailto:'+email}>{email}<b>↗</b></a><div className="ed-contact-links"><a href={github} target="_blank" rel="noreferrer">GITHUB ↗</a><button aria-live="polite" onClick={async()=>{try{await navigator.clipboard.writeText(email);setCopied(true)}catch{location.href='mailto:'+email}}}>{copied?'EMAIL COPIED':'COPY EMAIL'}</button><span>PAKISTAN / REMOTE</span></div></div></div>
 }
 
 export function CinematicPortfolio(){
@@ -297,8 +295,14 @@ export function CinematicPortfolio(){
     if(!sections.length)return
     const observed=new IntersectionObserver(entries=>{
       for(const entry of entries)if(entry.isIntersecting){entry.target.classList.add('cp-entered');observed.unobserve(entry.target)}
-    },{threshold:.01,rootMargin:'0px 0px 16% 0px'})
+    },{threshold:.01,rootMargin:'0px 0px 10% 0px'})
     sections.forEach(s=>{if(!s.classList.contains('cp-entered'))observed.observe(s)})
+    // Each panel reveals on its own viewport entry, not all at once on a long section.
+    const details=Array.from(stage.current?.querySelectorAll<HTMLElement>('.ed-project,.cp-skill,.ed-system,.ed-about-graphic,.ed-private-copy,.ed-contact-details,.cp-lab-machine')??[])
+    const detailObserver=new IntersectionObserver(entries=>{
+      for(const entry of entries)if(entry.isIntersecting){entry.target.classList.add('ed-in-view');detailObserver.unobserve(entry.target)}
+    },{threshold:.12,rootMargin:'0px 0px 2% 0px'})
+    details.forEach(el=>{if(!el.classList.contains('ed-in-view'))detailObserver.observe(el)})
     let raf=0
     const update=()=>{
       raf=0;const y=window.scrollY,vh=window.innerHeight
@@ -311,15 +315,20 @@ export function CinematicPortfolio(){
       if(index!==activeRef.current){activeRef.current=index;setScene(index)}
       const hero=sections[0];const p=Math.min(1,y/Math.max(1,hero.offsetHeight))
       hero.style.setProperty('--cp-hero-scroll',String(still?0:p))
+      for(const section of sections.slice(1)){
+        const rect=section.getBoundingClientRect()
+        const phase=Math.max(0,Math.min(1,(vh-rect.top)/(vh+Math.min(rect.height,vh))))
+        section.style.setProperty('--ed-scroll',String(still?0:phase))
+      }
     }
     const listener=()=>{if(!raf)raf=requestAnimationFrame(update)}
     update();window.addEventListener('scroll',listener,{passive:true});window.addEventListener('resize',listener)
-    return()=>{observed.disconnect();cancelAnimationFrame(raf);window.removeEventListener('scroll',listener);window.removeEventListener('resize',listener)}
+    return()=>{observed.disconnect();detailObserver.disconnect();cancelAnimationFrame(raf);window.removeEventListener('scroll',listener);window.removeEventListener('resize',listener)}
   },[still,intro])
   const content=[<Hero go={change}/>,<About go={change}/>,<Capabilities/>,<ProjectGallery open={setSelected} still={still}/>,<PixelLab/>,<PrivateWork go={change}/>,<Contact/>]
-  return <div className={'cp-app cp-flow'+(still?' cp-still':'')+(intro?' cp-opening':'')}>
+  return <div className={'cp-app cp-flow ed-app'+(still?' cp-still':'')+(intro?' cp-opening':'')}>
     <div className="cp-stage" inert={intro||selected!==null}>
-      <header className="cp-header"><button className="cp-brand" onClick={()=>change(0)}>ABDUL WAHAB<span>.</span></button><nav aria-label="Portfolio sections" className={'cp-nav'+(menu?' cp-nav-open':'')} inert={mobileNav&&!menu}>{scenes.map((s,i)=><button key={s.id} aria-current={scene===i?'page':undefined} onClick={()=>change(i)}>{s.name}</button>)}</nav><button className="cp-menu" onClick={()=>setMenu(!menu)} aria-expanded={menu} aria-label={menu?'Close navigation':'Open navigation'}>{menu?'CLOSE ×':'MENU ≡'}</button><div ref={progress} className="cp-top-progress"><i/></div></header>
+      <header className="cp-header"><button className="cp-brand" onClick={()=>change(0)}><span>/</span> ABDUL WAHAB</button><div className="ed-nav-rule" aria-hidden="true"/><nav aria-label="Portfolio sections" className={'cp-nav'+(menu?' cp-nav-open':'')} inert={mobileNav&&!menu}>{scenes.map((s,i)=>[1,2,3,4,6].includes(i)&&<button key={s.id} aria-current={scene===i?'page':undefined} onClick={()=>change(i)}>{s.id==='work'?'Work':s.name}</button>)}</nav><button className="cp-menu" onClick={()=>setMenu(!menu)} aria-expanded={menu} aria-label={menu?'Close navigation':'Open navigation'}>{menu?'CLOSE ×':'MENU ≡'}</button><div ref={progress} className="cp-top-progress"><i/></div></header>
       <main className="cp-main" ref={stage} aria-label="Portfolio">
         {scenes.map((s,i)=><section id={s.id} key={s.id} className={'cp-flow-section cp-flow-'+s.id+(i===0?' cp-entered':'')} aria-label={s.name}>{content[i]}</section>)}
       </main>
