@@ -149,7 +149,7 @@ function About({go}:{go:(n:number)=>void}) {
   const [expanded,setExpanded]=useState<number|null>(null)
   return <div className="cp-content ed-about">
     <div className="ed-side"><Label>01 / ABOUT</Label><Headline>ALWAYS<br/>BUILDING<span>.</span></Headline><p className="cp-description cp-fade">I'm Abdul Wahab, a full-stack developer and senior Bubble.io specialist based in Pakistan.</p></div>
-    <div className="ed-about-body"><h3 className="ed-about-statement cp-unmask">From first idea to<br/> <span>working product.</span></h3><p className="cp-description cp-fade">I build web and mobile applications from the first interface to the infrastructure behind it. I care about how a product works, how it feels and how easily it can evolve.</p><div className="cp-about-journey">{journey.map((j,i)=><div className="cp-journey-row" key={j.title} style={{'--delay':i*85+'ms'} as CSSProperties}><button onClick={()=>setExpanded(expanded===i?null:i)} aria-expanded={expanded===i}><span>{pad(i+1)}</span><strong>{j.title}</strong><b>{expanded===i?'−':'+'}</b></button>{expanded===i&&<p>{j.description}</p>}</div>)}</div><button className="cp-arrow-link" onClick={()=>go(2)}>Explore my capabilities <b>↗</b></button></div>
+    <div className="ed-about-body"><h3 className="ed-about-statement cp-unmask">From first idea to<br/> <span>working product.</span></h3><p className="cp-description cp-fade">I build web and mobile applications from the first interface to the infrastructure behind it. I care about how a product works, how it feels and how easily it can evolve.</p><div className="ed-proof-grid" aria-label="Professional profile"><div><strong>03<span>.</span></strong><small>Years of experience</small></div><div><strong>{pad(projects.length)}</strong><small>Selected projects</small></div><div><strong>PK</strong><small>Remote / worldwide</small></div></div><div className="cp-about-journey">{journey.map((j,i)=><div className="cp-journey-row" key={j.title} style={{'--delay':i*85+'ms'} as CSSProperties}><button onClick={()=>setExpanded(expanded===i?null:i)} aria-expanded={expanded===i}><span>{pad(i+1)}</span><strong>{j.title}</strong><b>{expanded===i?'−':'+'}</b></button>{expanded===i&&<p>{j.description}</p>}</div>)}</div><button className="cp-arrow-link" onClick={()=>go(2)}>Explore my capabilities <b>↗</b></button></div>
     <div className="ed-about-graphic cp-fade" aria-hidden="true"><div className="ed-orbit"><i/><i/><i/><i/><span>AW</span></div><div className="ed-orbit-caption"><span>DESIGN</span><span>ENGINEER</span><span>SHIP</span></div></div>
   </div>
 }
@@ -160,7 +160,7 @@ function Capabilities(){
   return <div className="cp-content ed-capabilities">
     <div className="ed-side"><Label>02 / EXPERTISE</Label><Headline>WHAT<br/>I BUILD<span>.</span></Headline><p className="cp-description cp-fade">I design, build and ship web, mobile and automation systems, from an idea to a working product.</p></div>
     <div className="cp-accordion ed-skill-matrix">{skills.map(([name,tech,detail],i)=><div className={'cp-skill '+(i===open?'expanded':'')} key={name} style={{'--delay':i*85+'ms'} as CSSProperties}>
-      <button aria-expanded={i===open} aria-controls={'skill-'+i} onClick={()=>setOpen(open===i?null:i)}><span>{pad(i+1)}</span><strong>{skillNames[i]}</strong><small>{tech}</small><b>{i===open?'−':'+'}</b></button>
+      <button aria-expanded={i===open} aria-controls={'skill-'+i} onClick={()=>setOpen(open===i?null:i)}><span>{pad(i+1)}</span><strong>{skillNames[i]}</strong><small className="ed-tech-tags">{tech.split(", ").map(t=><span key={t}>{t}</span>)}</small><b>{i===open?'−':'+'}</b></button>
       <div className="cp-skill-collapse" id={'skill-'+i} inert={i!==open}><div><p>{detail}</p></div></div>
     </div>)}</div>
     <div className="ed-system cp-fade"><p className="ed-system-label">// SYSTEM OVERVIEW</p><div className="ed-diagram" aria-hidden="true"><div className="ed-node">USER</div><div className="ed-connector"><i/></div><div className="ed-node ed-node-main">APP</div><div className="ed-tree"><i/><i/><i/></div><div className="ed-node-list"><span>WEB</span><span>MOBILE</span><span>API</span></div></div><p className="ed-system-label">// BUILD (SIMPLIFIED)</p><div className="ed-code">{codeLines.map((line,i)=><div key={line} style={{'--delay':(i+1)*140+'ms'} as CSSProperties}><span>{pad(i+1)}</span><code>{line}</code></div>)}</div><div className="ed-system-status"><i/> SYSTEM ONLINE</div></div>
@@ -185,7 +185,7 @@ function ProjectGallery({open,still}:{open:(p:Project)=>void;still:boolean}){
   return <div className="cp-content ed-gallery">
     <div className="ed-side ed-gallery-side"><Label>03 / PROJECTS</Label><Headline>SELECTED<br/>WORK<span>.</span></Headline><p className="ed-range cp-fade">01 — {pad(projects.length)}</p><p className="cp-description cp-fade">A few projects that show how I turn ideas into real, usable products.</p></div>
     <div className="ed-project-list">{projects.map((p,i)=><article className="cp-project ed-project" key={p.id} style={{'--delay':i*140+'ms'} as CSSProperties}>
-      <div className="ed-project-copy"><span className="ed-project-index">{pad(i+1)}</span><h3>{p.name}</h3><p>{p.summary}</p><button className="ed-project-link" onClick={()=>enter(p)}>VIEW PROJECT <b>↗</b></button></div>
+      <div className="ed-project-copy"><span className="ed-project-index">{pad(i+1)}</span><h3>{p.name}</h3><p className="ed-project-kind">{p.kind}</p><p>{p.summary}</p><div className="ed-project-stack">{p.stack.slice(0,4).map(t=><span key={t}>{t}</span>)}</div><button className="ed-project-link" onClick={()=>enter(p)}>VIEW PROJECT <b>↗</b></button></div>
       <button className={'cp-door ed-door'+(opening===p.id?' cp-door-active':'')} onClick={()=>enter(p)} aria-label={'Open project door: '+p.name} aria-haspopup="dialog" aria-busy={opening===p.id}>
         <div className="cp-door-inner"><Preview project={p}/></div>
         <div className="cp-door-panel cp-door-left" aria-hidden="true"/><div className="cp-door-panel cp-door-right" aria-hidden="true"/>
@@ -195,29 +195,38 @@ function ProjectGallery({open,still}:{open:(p:Project)=>void;still:boolean}){
 }
 function PixelLab(){
   const surface=useRef<HTMLCanvasElement>(null)
+  const [compact,setCompact]=useState(()=>matchMedia('(max-width: 700px)').matches)
   const [playing,setPlaying]=useState(false)
   const [score,setScore]=useState(0)
   const [result,setResult]=useState('')
   const player=useRef(.5)
   const hold=useRef({left:false,right:false})
   const running=useRef(false)
+  const boardWidth=compact?420:760,boardHeight=580
+  useEffect(()=>{
+    const media=matchMedia('(max-width: 700px)')
+    const update=()=>{setCompact(media.matches);setPlaying(false);setResult('')}
+    media.addEventListener('change',update)
+    return()=>media.removeEventListener('change',update)
+  },[])
   useEffect(()=>{
     const c=surface.current!,ctx=c.getContext('2d')!
-    const W=760,H=350,cell=12,brick=10
+    const W=boardWidth,H=boardHeight,cell=12,brick=10,paddleWidth=compact?92:116,ballRadius=compact?6:7
+    const cols=Math.floor((W-4)/cell),rows=27
     let raf=0, last=0, hits=0
-    let x=W/2,y=H-55,vx=3.2,vy=-4.0
-    const textMap=document.createElement('canvas');textMap.width=63;textMap.height=27
+    let x=W/2,y=H-64,vx=compact?2.4:3.2,vy=-3.6
+    const textMap=document.createElement('canvas');textMap.width=cols;textMap.height=rows
     const g=textMap.getContext('2d',{willReadFrequently:true})!
-    g.fillStyle='#fff';g.font='900 15px monospace';g.textAlign='center';g.textBaseline='middle';g.fillText('BUILD',31.5,8);g.fillText('& SHIP',31.5,21)
-    const data=g.getImageData(0,0,63,27).data
+    g.fillStyle='#fff';g.font=compact?'900 9px monospace':'900 15px monospace';g.textAlign='center';g.textBaseline='middle';g.fillText('BUILD',cols/2,8);g.fillText('& SHIP',cols/2,21)
+    const data=g.getImageData(0,0,cols,rows).data
     const blocks:{x:number;y:number;live:boolean}[]=[]
-    for(let j=0;j<27;j++)for(let i=0;i<63;i++)if(data[(j*63+i)*4+3]>100)blocks.push({x:i*cell+2,y:j*10+13,live:true})
+    for(let j=0;j<rows;j++)for(let i=0;i<cols;i++)if(data[(j*cols+i)*4+3]>100)blocks.push({x:i*cell+2,y:j*10+13,live:true})
     const draw=()=>{
       ctx.fillStyle='#080808';ctx.fillRect(0,0,W,H)
       ctx.fillStyle='#111';for(let i=0;i<W;i+=12)for(let j=0;j<H;j+=12)ctx.fillRect(i,j,1,1)
       for(let i=0;i<blocks.length;i++){const b=blocks[i];if(!b.live)continue;ctx.fillStyle=i%13===0?'#888':'#e8e8e8';ctx.fillRect(b.x,b.y,brick,brick*.78)}
-      const p=player.current*W, width=100;ctx.fillStyle='#f26655';ctx.fillRect(Math.max(0,Math.min(W-width,p-width/2)),H-15,width,5)
-      ctx.beginPath();ctx.fillStyle='#f26655';ctx.arc(x,y,5,0,Math.PI*2);ctx.fill()
+      const p=player.current*W;ctx.fillStyle='#f26655';ctx.fillRect(Math.max(0,Math.min(W-paddleWidth,p-paddleWidth/2)),H-19,paddleWidth,8)
+      ctx.beginPath();ctx.fillStyle='#f26655';ctx.arc(x,y,ballRadius,0,Math.PI*2);ctx.fill()
     }
     draw()
     const tick=(t:number)=>{
@@ -226,11 +235,11 @@ function PixelLab(){
       if(hold.current.left)player.current=Math.max(.07,player.current-.014*f)
       if(hold.current.right)player.current=Math.min(.93,player.current+.014*f)
       x+=vx*f;y+=vy*f
-      if(x<5){x=5;vx=Math.abs(vx)}else if(x>W-5){x=W-5;vx=-Math.abs(vx)}
-      if(y<5){y=5;vy=Math.abs(vy)}
+      if(x<ballRadius){x=ballRadius;vx=Math.abs(vx)}else if(x>W-ballRadius){x=W-ballRadius;vx=-Math.abs(vx)}
+      if(y<ballRadius){y=ballRadius;vy=Math.abs(vy)}
       for(const b of blocks){if(b.live&&x>b.x-4&&x<b.x+brick+4&&y>b.y-4&&y<b.y+brick*.78+4){b.live=false;hits++;vy=-vy;setScore(hits);break}}
-      const paddle=Math.max(0,Math.min(W-100,player.current*W-50))
-      if(vy>0&&y>=H-21&&y<=H-8&&x>paddle-5&&x<paddle+105){y=H-22;vy=-Math.abs(vy);vx=(x-paddle-50)/11}
+      const paddle=Math.max(0,Math.min(W-paddleWidth,player.current*W-paddleWidth/2))
+      if(vy>0&&y>=H-19-ballRadius&&y<=H-10&&x>paddle-ballRadius&&x<paddle+paddleWidth+ballRadius){y=H-20-ballRadius;vy=-Math.abs(vy);vx=(x-paddle-paddleWidth/2)/(paddleWidth/9)}
       if(y>H+10||hits===blocks.length){running.current=false;setPlaying(false);setResult(hits===blocks.length?'Build complete.':'Try another run.');draw();return}
       draw();raf=requestAnimationFrame(tick)
     }
@@ -239,9 +248,9 @@ function PixelLab(){
     const up=(e:KeyboardEvent)=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight')hold.current[e.key==='ArrowLeft'?'left':'right']=false}
     window.addEventListener('keydown',down,true);window.addEventListener('keyup',up)
     return()=>{running.current=false;cancelAnimationFrame(raf);window.removeEventListener('keydown',down,true);window.removeEventListener('keyup',up)}
-  },[playing])
+  },[playing,boardWidth,boardHeight,compact])
   const move=(e:ReactPointerEvent<HTMLCanvasElement>)=>{const rect=e.currentTarget.getBoundingClientRect();player.current=Math.min(.94,Math.max(.06,(e.clientX-rect.left)/rect.width))}
-  return <div className="cp-content cp-lab"><Label>04 / INTERACTIVE EXPERIMENT</Label><Headline>PLAY THE CODE<span>.</span></Headline><p className="cp-description">A tiny browser-built arcade. Move the paddle, break the pixels.</p><div className="cp-lab-machine"><div className="cp-machine-top"><span><i/> BUILD / SHIP</span><span>HITS {pad(score)}</span><span>CANVAS 2D</span></div><canvas ref={surface} width="760" height="350" onPointerDown={move} onPointerMove={move} aria-label="Pixel breakout playing field" data-game="true"/><div className="cp-machine-bottom"><span aria-live="polite">{result||'Drag or use ← → to control.'}</span><button className="cp-primary" onClick={()=>{if(playing){setPlaying(false);setResult('Paused.')}else{setScore(0);setResult('');setPlaying(true)}}}>{playing?'Stop run':'Start game'} <b>{playing?'■':'▶'}</b></button></div></div></div>
+  return <div className="cp-content cp-lab"><Label>04 / INTERACTIVE EXPERIMENT</Label><Headline>PLAY THE CODE<span>.</span></Headline><p className="cp-description">A tiny browser-built arcade. Move the paddle, break the pixels.</p><div className="cp-lab-machine"><div className="cp-machine-top"><span><i/> BUILD / SHIP</span><span>HITS {pad(score)}</span><span>CANVAS 2D</span></div><canvas ref={surface} width={boardWidth} height={boardHeight} onPointerDown={e=>{e.currentTarget.setPointerCapture(e.pointerId);move(e)}} onPointerMove={move} aria-label="Pixel breakout playing field" data-game="true"/><div className="cp-machine-bottom"><span aria-live="polite">{result||'Drag or use ← → to control.'}</span><button className="cp-primary" onClick={()=>{if(playing){setPlaying(false);setResult('Paused.')}else{setScore(0);setResult('');setPlaying(true)}}}>{playing?'Stop run':'Start game'} <b>{playing?'■':'▶'}</b></button></div></div></div>
 }
 
 function PrivateWork({go}:{go:(n:number)=>void}){

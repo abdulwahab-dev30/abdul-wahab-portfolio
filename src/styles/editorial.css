@@ -237,3 +237,40 @@
 }
 @media(max-width:380px){.ed-app .ed-hero-heading{font-size:15vw}}
 @media(prefers-reduced-motion:reduce){.ed-app .cp-flow-section.cp-entered :is(.ed-project,.cp-skill,.ed-system,.ed-about-graphic,.ed-contact-details,.ed-private-copy,.cp-lab-machine){opacity:1!important;transform:none!important;animation:none!important}.ed-app .ed-project .ed-door .cp-door-left{transform:rotateY(-64deg)}.ed-app .ed-project .ed-door .cp-door-right{transform:rotateY(64deg)}}
+
+/* Section polish: stronger hierarchy without altering the hero or motion system. */
+.ed-app .ed-about-body{gap:26px}
+.ed-proof-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--cp-line);padding:16px 0;gap:12px}
+.ed-proof-grid>div{display:flex;flex-direction:column;gap:6px;min-width:0}
+.ed-proof-grid>div+div{border-left:1px solid var(--cp-line);padding-left:12px}
+.ed-proof-grid strong{font:700 clamp(25px,3.3vw,45px)/1 var(--ed-display);letter-spacing:-.035em}
+.ed-proof-grid strong span{color:var(--ed-red)}
+.ed-proof-grid small{font:11px/1.4 var(--cp-mono);color:#555}
+.ed-app .ed-about-graphic{border-radius:4px;background:linear-gradient(145deg,#f7f5f1,#dfded8)}
+.ed-app .ed-capabilities{grid-template-columns:minmax(190px,.8fr) minmax(0,2.45fr) minmax(195px,1fr)}
+.ed-app .ed-skill-matrix .ed-tech-tags{display:flex;flex-wrap:wrap;gap:5px;align-content:center}
+.ed-tech-tags span,.ed-project-stack span{display:inline-block;font:10px/1.4 var(--cp-mono);border:1px solid #17171725;padding:4px 7px;border-radius:3px;white-space:normal}
+.ed-app .ed-skill-matrix .cp-skill button{transition:background .25s}
+.ed-app .ed-skill-matrix .cp-skill button:is(:hover,:focus-visible){background:#14141406}
+.ed-app .ed-project{gap:clamp(16px,2.2vw,36px);padding-block:clamp(22px,3vw,45px)}
+.ed-app .ed-project:first-child{padding-top:0}
+.ed-app .ed-project-copy h3{font-size:clamp(24px,2.8vw,44px)}
+.ed-app .ed-project-copy .ed-project-kind{font:700 11px/1.45 var(--cp-mono);text-transform:uppercase;letter-spacing:.04em;color:#575751}
+.ed-project-stack{display:flex;flex-wrap:wrap;gap:6px}
+.ed-app .ed-project-link{border:1px solid var(--ed-red);padding:10px 13px;transition:background .2s,color .2s}
+.ed-app .ed-project-link:is(:hover,:focus-visible){background:var(--ed-red);color:white}
+.ed-app .cp-flow-work .ed-project .ed-door{height:clamp(220px,24vw,370px);border-radius:4px}
+.ed-app .cp-flow-work .ed-project:first-child .ed-door{height:clamp(240px,30vw,430px)}
+.ed-app .cp-flow-play .cp-lab-machine{width:min(850px,100%);border-radius:8px;overflow:hidden}
+.ed-app .cp-flow-play .cp-lab-machine canvas{display:block;width:100%;height:auto;max-height:none;min-height:0;object-fit:contain;aspect-ratio:auto}
+@media(max-width:1050px) and (min-width:701px){.ed-app .ed-capabilities{grid-template-columns:190px minmax(0,1fr)}}
+@media(max-width:700px){
+  .ed-app .ed-capabilities{grid-template-columns:minmax(0,1fr)}
+  .ed-proof-grid{gap:8px}
+  .ed-proof-grid>div+div{padding-left:8px}
+  .ed-proof-grid small{font-size:10px}
+  .ed-app .cp-flow-work .ed-project .ed-door,.ed-app .cp-flow-work .ed-project:first-child .ed-door{height:clamp(205px,67vw,370px)}
+  .ed-app .ed-project-copy h3{font-size:32px}
+  .ed-app .ed-project-copy .ed-project-kind{font-size:10px}
+  .ed-app .cp-flow-play .cp-lab-machine canvas{width:100%;height:auto;min-height:0;max-height:none}
+}
