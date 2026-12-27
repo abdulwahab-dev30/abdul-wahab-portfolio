@@ -94,7 +94,7 @@ export const projects: readonly Project[] = [
     detail: 'The lab stores request history in the browser, shows measured response times and updates dashboard metrics. It uses demo-only endpoints, not production monitoring.',
     stack: ['React', 'TypeScript', 'FastAPI', 'Vercel'],
     repo: github + '/api-health-monitor-webhook-debugger',
-    preview: 'Dashboard illustration · Demo data',
+    preview: 'Actual dashboard · Sample data',
   },
   {
     id: 'pinflow',
