@@ -4,13 +4,13 @@ import 'lenis/dist/lenis.css'
 import { Header, Cord } from './reel/Controls'
 import { Hero } from './reel/Hero'
 import { Doors } from './reel/Doors'
-import { Story, Contact } from './reel/Story'
+import { Skills, Story, Contact } from './reel/Story'
 import { RoomPage } from './reel/RoomPage'
 import { rooms } from './reel/rooms'
 
 function routeId(hash: string) {
   const legacy: Record<string,string>={
-    about:'story', journey:'story', expertise:'work', engineering:'work', 'client-work':'bubble-development',
+    about:'story', journey:'story', expertise:'skills', engineering:'work', 'client-work':'bubble-development',
     finance:'app-development', 'lead-finder':'web-development', projects:'work'
   }
   const id=hash.slice(1)
@@ -75,7 +75,7 @@ function useNavigation(paused:boolean) {
     }
     if (room || route.id!=='home' || route.animate) target.focus({preventScroll:true})
     if(room) return
-    const sections=['home','work','story','contact'].map(id=>document.getElementById(id)!)
+    const sections=['home','work','skills','story','contact'].map(id=>document.getElementById(id)!)
     const onScroll=()=>{
       const section=sections.filter(el=>el.getBoundingClientRect().top<=innerHeight*.45).at(-1)
       setActive(section?.id || 'home')
@@ -112,6 +112,7 @@ export function App() {
     {room?<RoomPage key={room.id} room={room}/>:<main>
       <Hero paused={paused}/>
       <Doors paused={paused}/>
+      <Skills/>
       <Story/>
       <Contact/>
     </main>}

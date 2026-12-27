@@ -82,3 +82,11 @@
   .room .return { position:static; width:fit-content; margin-bottom:1.5em; padding:.55em .95em; box-shadow:none }
 }
 [data-theme=light] .topbar:has([href="#contact"][aria-current]) + .cord .bead { box-shadow:0 0 0 1px #e0cca2,0 0 18px #fce9c56e }
+
+.pulsekit-display { aspect-ratio: 1440 / 1179 }
+.pulsekit-display img { display:block; width:100%; height:100%; object-fit:contain }
+.device-wrap a:hover .pulsekit-display img { transform:none }
+.display .visual.pinflow,.display .visual.namma{aspect-ratio:1.64;overflow:hidden}
+.display .visual.pinflow .browser{width:100%;transform:none;border-radius:0}
+.display .visual.pinflow .browser-top{display:none}
+.display .visual.namma .lead-board{width:100%;height:100%;transform:none;border-radius:0}

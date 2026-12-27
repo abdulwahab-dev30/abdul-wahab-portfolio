@@ -226,3 +226,20 @@ h1>span:last-child { animation-delay:.17s }
   transition:none!important;
   scroll-behavior:auto!important;
 }
+
+/* Skills overview follows the four-door hall without changing its interaction. */
+.skill-section{padding:clamp(64px,8vw,135px) 0;scroll-margin-top:var(--bar);background:var(--paper)}
+.skill-section h2{font-size:clamp(38px,6.4vw,104px);letter-spacing:-.055em;line-height:1.05;margin:.22em 0}
+.skills-intro{font-size:clamp(16px,1.4vw,22px);line-height:1.55;color:var(--muted);max-width:50ch}
+.skill-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.8vw,26px);margin-top:clamp(26px,3.5vw,60px)}
+.skill-card{border:1px solid color-mix(in srgb,var(--ink) 14%,transparent);background:var(--soft);border-radius:18px;padding:clamp(17px,2vw,32px);min-width:0}
+.skill-number{font-size:13px;color:var(--muted)}
+.skill-card h3{font-size:clamp(20px,2vw,32px);letter-spacing:-.04em;margin:12px 0}
+.skill-card p{font-size:14px;line-height:1.5;color:var(--muted);margin-bottom:18px}
+.skill-card ul{display:flex;flex-wrap:wrap;gap:6px;list-style:none}
+.skill-card li{border:1px solid color-mix(in srgb,var(--ink) 17%,transparent);border-radius:100px;padding:5px 10px;font-size:12px;line-height:1.4}
+.confidential-note{display:grid;grid-template-columns:minmax(0,1fr) 2fr;gap:24px;border-top:1px solid color-mix(in srgb,var(--ink) 20%,transparent);margin-top:40px;padding-top:26px;color:var(--muted);line-height:1.55}
+.confidential-note strong{color:var(--ink);font-size:18px}
+@media(max-width:1120px) and (min-width:901px){.topbar nav{gap:1.1vw;font-size:11px}.utility{gap:8px}.clock{display:none}}
+@media(max-width:900px){.skill-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.skill-grid,.confidential-note{grid-template-columns:1fr}.skill-card{padding:22px}.confidential-note{gap:8px}}

@@ -22,18 +22,21 @@ function Mockup({item}:{item: Work}) {
   if(item.id==='finance') return <Preview project={item}/>
   if(item.id==='bookings'||item.id==='systems') return <Workflow booking={item.id==='bookings'}/>
   return <div className="monitor">
-    <div className="display">
-      {item.id==='travel'?<img loading="lazy" src="/travel.webp" width="1536" height="1024" alt=""/>:<Preview project={item}/>}
+    <div className={'display'+(item.id==='pulsekit'?' pulsekit-display':'')}>
+      {item.id==='travel'?<img loading="lazy" src="/travel.webp" width="1536" height="1024" alt=""/>:item.id==='pulsekit'?<img loading="lazy" src="/pulsekit-overview.png" width="1440" height="1179" alt="Pulsekit dashboard showing sample data and response latency"/>:<Preview project={item}/>}
     </div>
     <span/>
   </div>
 }
 
 function Showcase({item}:{item: Work}) {
-  const external='url' in item
+  const url='url' in item?item.url:undefined
+  const repo='repo' in item?item.repo:undefined
+  const label='urlLabel' in item?item.urlLabel:undefined
+  const privateWork=item.id==='bookings'||item.id==='systems'
   return <article className="showcase">
     <div className="project-text">
-      <p>{external?'Selected project':'Private project'}</p>
+      <p>{privateWork?'Private work':item.id==='namma'?'Collaboration case study':'Selected project'}</p>
       <h2>{item.name}</h2>
       <h3>{item.kind}</h3>
       <p>{item.summary}</p>
@@ -44,14 +47,13 @@ function Showcase({item}:{item: Work}) {
         <p>{item.detail}</p>
       </details>
       <div className="project-links">
-        {external?<>
-          <a href={item.url} rel="noreferrer" target="_blank">Visit project <Arrow angle={-45}/></a>
-          <a href={item.repo} rel="noreferrer" target="_blank">Source code <Arrow angle={-45}/></a>
-        </>:<a href="#contact">Discuss a similar project <Arrow angle={-45}/></a>}
+        {url&&<a href={url} rel="noreferrer" target="_blank">{label??'Visit project'} <Arrow angle={-45}/></a>}
+        {repo&&<a href={repo} rel="noreferrer" target="_blank">Source code <Arrow angle={-45}/></a>}
+        {!url&&!repo&&<a href="#contact">Discuss a similar project <Arrow angle={-45}/></a>}
       </div>
     </div>
     <figure className="device-wrap">
-      {external?<a href={item.url} aria-label={'Visit '+item.name} rel="noreferrer" target="_blank">
+      {url?<a href={url} aria-label={'Visit '+item.name} rel="noreferrer" target="_blank">
         <Mockup item={item}/>
       </a>:<Mockup item={item}/>}
       <figcaption>{item.preview}</figcaption>

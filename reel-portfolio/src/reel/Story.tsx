@@ -1,9 +1,14 @@
 import { useEffect, useRef, useState } from 'react'
-import { email, github } from '../content'
+import { email, github, skills } from '../content'
 import { DotLabel, Arrow } from './Controls'
 
 // Use dated project milestones where employment start dates are unavailable.
 const chapters = [
+  {
+    date:'27 December', year:'2026', color:'#ff8044',
+    title:'Pulsekit', place:'React, TypeScript and FastAPI',
+    copy:'I built an interactive API troubleshooting lab to test HTTP errors, latency and webhook signatures. The demo records requests and rejects duplicate events.',
+  },
   {
     date:'December', year:'2026', color:'#e0984d',
     title:'Mobile development', place:'IVT Technologies',
@@ -32,6 +37,23 @@ const chapters = [
 ]
 
 function two(n:number) {return String(n).padStart(2,'0')}
+
+export function Skills(){
+  return <section className="skill-section" id="skills" tabIndex={-1} aria-labelledby="skills-title">
+    <div className="wrap">
+      <DotLabel>Toolkit / 3 years of experience</DotLabel>
+      <h2 id="skills-title">Tools I build with.</h2>
+      <p className="skills-intro">From no-code platforms to traditional full-stack engineering, I choose the right tools for the product.</p>
+      <div className="skill-grid">{skills.map(([name,tech,detail],index)=><article key={name} className="skill-card">
+        <span className="skill-number">{two(index+1)}</span>
+        <h3>{name}</h3>
+        <p>{detail}</p>
+        <ul>{tech.split(', ').map(t=><li key={t}>{t}</li>)}</ul>
+      </article>)}</div>
+      <div className="confidential-note"><strong>Confidential client work</strong><p>My professional experience includes many client projects that cannot be published here. I can discuss my role and approved examples during an interview.</p></div>
+    </div>
+  </section>
+}
 
 export function Story(){
   const [current,setCurrent]=useState(0)
@@ -135,6 +157,7 @@ export function Contact(){
       <div className="credits">
         <span>© {new Date().getFullYear()} Abdul Wahab</span>
         <a href={github} target="_blank" rel="noreferrer">GitHub <Arrow angle={-45}/></a>
+        <a href="https://www.linkedin.com/in/abdul-wahab-1451102b5/" target="_blank" rel="noreferrer">LinkedIn <Arrow angle={-45}/></a>
         <a href="#home">Back to top <Arrow angle={-90}/></a>
       </div>
     </div>

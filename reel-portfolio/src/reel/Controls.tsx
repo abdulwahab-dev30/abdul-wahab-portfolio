@@ -26,7 +26,7 @@ function Clock() {
 
 const nav = [
   {id:'home', title:'Home'}, ...rooms,
-  {id:'story', title:'My Story'}, {id:'contact', title:'Contact'}
+  {id:'skills', title:'Skills'}, {id:'story', title:'My Story'}, {id:'contact', title:'Contact'}
 ]
 interface NavigationProps {
   active: string
