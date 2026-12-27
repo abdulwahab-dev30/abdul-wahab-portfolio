@@ -33,7 +33,20 @@ export const skills = [
   ['Tools / Deployment', 'Git, GitHub, Vercel, Cloudinary, GA4', 'Version control, deployment, media delivery and analytics.'],
 ] as const
 
-export const projects = [
+export type Project = {
+  id: 'travel' | 'finance' | 'leads' | 'pulsekit' | 'pinflow' | 'namma'
+  url?: string
+  urlLabel?: string
+  name: string
+  kind: string
+  summary: string
+  contribution: string
+  detail: string
+  stack: readonly string[]
+  repo?: string
+  preview: string
+}
+export const projects: readonly Project[] = [
   {
     id: 'travel',
     url: 'https://mypakistantrips.com/',
@@ -70,6 +83,39 @@ export const projects = [
     repo: github + '/ai-lead-finder',
     preview: 'Dashboard mockup · Sample data',
   },
-] as const
-
-export type Project = typeof projects[number]
+  {
+    id: 'pulsekit',
+    name: 'Pulsekit',
+    url: 'https://api-health-monitor-webhook-debugger.vercel.app/',
+    urlLabel: 'Live demo',
+    kind: 'API Health Monitor & Webhook Debugger · Portfolio lab',
+    summary: 'An interactive dashboard for testing HTTP responses, latency and webhook delivery using safe, simulated API scenarios.',
+    contribution: 'I built the React and TypeScript interface with a FastAPI backend to demonstrate error handling, HMAC-SHA256 signature validation and duplicate-event detection.',
+    detail: 'The lab stores request history in the browser, shows measured response times and updates dashboard metrics. It uses demo-only endpoints, not production monitoring.',
+    stack: ['React', 'TypeScript', 'FastAPI', 'Vercel'],
+    repo: github + '/api-health-monitor-webhook-debugger',
+    preview: 'Dashboard illustration · Demo data',
+  },
+  {
+    id: 'pinflow',
+    name: 'Pin Flow to Fix',
+    url: 'https://pinflow-to-fix-5wbr7j.flutterflow.app/login',
+    urlLabel: 'Test preview (login required)',
+    kind: 'On-site maintenance · Independent freelance',
+    summary: 'A field maintenance app for marking issues on photos, assigning tasks to team members and tracking resolution.',
+    contribution: 'I independently developed the complete FlutterFlow application, including precise coordinate-based image pins that stay in place while zooming.',
+    detail: 'I also implemented task statuses and PDF reports with zoomed issue details. Development is complete; public store release is pending.',
+    stack: ['FlutterFlow', 'Image annotation', 'PDF reports'],
+    preview: 'Feature illustration · Not a live screenshot',
+  },
+  {
+    id: 'namma',
+    name: 'Namma Place',
+    kind: 'Existing application · Collaboration',
+    summary: 'A collaboration focused on improving an existing application’s interface and resolving API errors.',
+    contribution: 'My contribution was UI redesigns, interface fixes and troubleshooting API errors in an app originally developed by a colleague.',
+    detail: 'This is a contribution case study, not an end-to-end build; no public demo or source is listed.',
+    stack: ['UI redesign', 'API troubleshooting'],
+    preview: 'Contribution illustration · Not a live screenshot',
+  },
+]

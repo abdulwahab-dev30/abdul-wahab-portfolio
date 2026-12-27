@@ -172,3 +172,7 @@
   .detail-copy .links { gap: 1rem }
   .detail-copy .primary { padding-inline: 1.15rem }
 }
+
+.pulsekit{background:radial-gradient(ellipse at 30% 10%,#78523b,#241c1b)}
+.pinflow{background:radial-gradient(ellipse at 30% 10%,#7d9690,#304847)}
+.namma{background:radial-gradient(ellipse at 30% 10%,#767685,#333443)}

@@ -170,7 +170,7 @@ function CaseModal({project,close}:{project:Project;close:()=>void}){
   const dialog=useRef<HTMLDialogElement>(null)
   useEffect(()=>{const d=dialog.current!;d.showModal();return()=>{if(d.open)d.close()}},[])
   return <dialog className="cp-modal" ref={dialog} onClose={close} onClick={e=>{if(e.target===dialog.current)dialog.current.close()}} aria-labelledby="cp-case-title">
-    <div className="cp-modal-inner"><button className="cp-modal-close" onClick={()=>dialog.current?.close()} aria-label="Close case study">×</button><Preview project={project}/><div className="cp-case-copy"><Label>{project.kind} / CASE STUDY</Label><h2 id="cp-case-title">{project.name}</h2><p>{project.summary}</p><h3>WHAT I BUILT</h3><p>{project.contribution} {project.detail}</p><div className="cp-case-stack">{project.stack.map(s=><span key={s}>{s}</span>)}</div><div className="cp-actions"><a className="cp-primary" href={project.url} target="_blank" rel="noreferrer">Visit website ↗</a><a className="cp-outline" href={project.repo} target="_blank" rel="noreferrer">Source ↗</a></div></div></div>
+    <div className="cp-modal-inner"><button className="cp-modal-close" onClick={()=>dialog.current?.close()} aria-label="Close case study">×</button><Preview project={project}/><div className="cp-case-copy"><Label>{project.kind} / CASE STUDY</Label><h2 id="cp-case-title">{project.name}</h2><p>{project.summary}</p><h3>MY CONTRIBUTION</h3><p>{project.contribution} {project.detail}</p><div className="cp-case-stack">{project.stack.map(s=><span key={s}>{s}</span>)}</div><div className="cp-actions">{project.url&&<a className="cp-primary" href={project.url} target="_blank" rel="noreferrer">{project.urlLabel??"Visit website"} ↗</a>}{project.repo&&<a className="cp-outline" href={project.repo} target="_blank" rel="noreferrer">Source ↗</a>}</div></div></div>
   </dialog>
 }
 function ProjectGallery({open,still}:{open:(p:Project)=>void;still:boolean}){
@@ -183,7 +183,7 @@ function ProjectGallery({open,still}:{open:(p:Project)=>void;still:boolean}){
     setOpening(p.id);timer.current=window.setTimeout(()=>{open(p);setOpening(null)},900)
   }
   return <div className="cp-content ed-gallery">
-    <div className="ed-side ed-gallery-side"><Label>03 / PROJECTS</Label><Headline>SELECTED<br/>WORK<span>.</span></Headline><p className="ed-range cp-fade">01 — 03</p><p className="cp-description cp-fade">A few projects that show how I turn ideas into real, usable products.</p></div>
+    <div className="ed-side ed-gallery-side"><Label>03 / PROJECTS</Label><Headline>SELECTED<br/>WORK<span>.</span></Headline><p className="ed-range cp-fade">01 — {pad(projects.length)}</p><p className="cp-description cp-fade">A few projects that show how I turn ideas into real, usable products.</p></div>
     <div className="ed-project-list">{projects.map((p,i)=><article className="cp-project ed-project" key={p.id} style={{'--delay':i*140+'ms'} as CSSProperties}>
       <div className="ed-project-copy"><span className="ed-project-index">{pad(i+1)}</span><h3>{p.name}</h3><p>{p.summary}</p><button className="ed-project-link" onClick={()=>enter(p)}>VIEW PROJECT <b>↗</b></button></div>
       <button className={'cp-door ed-door'+(opening===p.id?' cp-door-active':'')} onClick={()=>enter(p)} aria-label={'Open project door: '+p.name} aria-haspopup="dialog" aria-busy={opening===p.id}>

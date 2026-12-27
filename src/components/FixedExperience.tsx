@@ -171,7 +171,7 @@ function CaseStudy({project,onClose}:{project:Project;onClose:()=>void}) {
         <h2 id="case-name">{project.name}</h2><p>{project.summary}</p>
         <h3>My contribution</h3><p>{project.contribution} {project.detail}</p>
         <p className="case-tech">{project.stack.join(' · ')}</p>
-        <div className="case-links"><a className="filled" href={project.url} target="_blank" rel="noreferrer">Visit website</a><a href={project.repo} target="_blank" rel="noreferrer">GitHub</a></div>
+        <div className="case-links">{project.url&&<a className="filled" href={project.url} target="_blank" rel="noreferrer">{project.urlLabel??"Visit website"}</a>}{project.repo&&<a href={project.repo} target="_blank" rel="noreferrer">GitHub</a>}</div>
       </div>
     </div>
   </dialog>
@@ -181,6 +181,9 @@ const projectCapabilities = {
   travel:['Tour discovery','Content management','WhatsApp enquiries'],
   finance:['Account tracking','CSV imports','Android experience'],
   leads:['Batch research','Public source tracking','CSV exports'],
+  pulsekit:['HTTP testing','Webhook validation','Request history'],
+  pinflow:['Image annotation','Task assignment','PDF reports'],
+  namma:['UI redesign','Interface fixes','API troubleshooting'],
 } as const
 function ProjectFilm({index,open,paused}:{index:number;open:(p:Project)=>void;paused:boolean}) {
   const project=projects[index-6]
