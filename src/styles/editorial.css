@@ -261,7 +261,7 @@
 .ed-app .ed-project-link:is(:hover,:focus-visible){background:var(--ed-red);color:white}
 .ed-app .cp-flow-work .ed-project .ed-door{height:clamp(220px,24vw,370px);border-radius:4px}
 .ed-app .cp-flow-work .ed-project:first-child .ed-door{height:clamp(240px,30vw,430px)}
-.ed-app .cp-flow-play .cp-lab-machine{width:min(850px,100%);border-radius:8px;overflow:hidden}
+.ed-app .cp-flow-play .cp-lab-machine{width:min(850px,100%,max(360px,calc((100svh - 170px) * 1.31)));border-radius:8px;overflow:hidden}
 .ed-app .cp-flow-play .cp-lab-machine canvas{display:block;width:100%;height:auto;max-height:none;min-height:0;object-fit:contain;aspect-ratio:auto}
 @media(max-width:1050px) and (min-width:701px){.ed-app .ed-capabilities{grid-template-columns:190px minmax(0,1fr)}}
 @media(max-width:700px){
@@ -272,5 +272,6 @@
   .ed-app .cp-flow-work .ed-project .ed-door,.ed-app .cp-flow-work .ed-project:first-child .ed-door{height:clamp(205px,67vw,370px)}
   .ed-app .ed-project-copy h3{font-size:32px}
   .ed-app .ed-project-copy .ed-project-kind{font-size:10px}
+  .ed-app .cp-flow-play .cp-lab-machine{width:min(100%,max(240px,calc((100svh - 135px) * .724)))}
   .ed-app .cp-flow-play .cp-lab-machine canvas{width:100%;height:auto;min-height:0;max-height:none}
 }
