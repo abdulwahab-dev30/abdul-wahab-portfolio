@@ -61,8 +61,21 @@ function Namma() {
   return <div className="lead-board device"><div className="lead-nav"><b><i/>Namma Place</b><span>Contribution</span><span>UI & APIs</span></div><div className="lead-table"><strong>App improvements</strong><div className="query">Collaboration · Existing application</div>{[['UI','Layout','Improved'],['Design','Interface','Updated'],['API','Errors','Resolved']].map(([area,task,result])=><div className="lead-row" key={area}><span><i/>{area}</span><span>{task}</span><span>{result}</span></div>)}</div></div>
 }
 
+function FeaturePreview({name,sidebar,heading,sub,rows}: {name:string;sidebar:string[];heading:string;sub:string;rows:string[][]}) {
+  return <div className="lead-board device"><div className="lead-nav"><b><i/>{name}</b>{sidebar.map(label=><span key={label}>{label}</span>)}</div><div className="lead-table"><strong>{heading}</strong><div className="query">{sub}</div>{rows.map(([area,task,result])=><div className="lead-row" key={area}><span><i/>{area}</span><span>{task}</span><span>{result}</span></div>)}</div></div>
+}
+function LastSeat() {
+  return <FeaturePreview name="LastSeat" sidebar={['Simulation','Seat map','Queue history']} heading="Seat reservation" sub="10,000 simulated buyers · One seat" rows={ [['First buyer','Hold','Expired'],['Next buyer','Queue','Promoted'],['Seat D8','Booking','Confirmed']] }/>
+}
+function MetaLens() {
+  return <FeaturePreview name="MetaLens" sidebar={['Inspect','Privacy','Clean image']} heading="Image metadata" sub="Synthetic sample · Local processing" rows={ [['EXIF','Camera','Review'],['GPS','Location','Remove'],['Image','Pixels','Verify']] }/>
+}
+function AutoQA() {
+  return <FeaturePreview name="AutoQA" sidebar={['Test plans','Evidence','Reports']} heading="QA report" sub="Synthetic test run · Evidence summary" rows={ [['Browser','Smoke','Pass'],['Viewport','Mobile','Review'],['API','Contract','Pass']] }/>
+}
+
 export function Preview({ project }: { project: Project }) {
-  const Device = { travel: Travel, finance: Finance, leads: Leads, pulsekit: Pulsekit, pinflow: PinFlow, namma: Namma }[project.id]
+  const Device = { travel: Travel, finance: Finance, leads: Leads, pulsekit: Pulsekit, pinflow: PinFlow, namma: Namma, lastseat: LastSeat, metalens: MetaLens, autoqa: AutoQA }[project.id]
   return (
     <div className={`visual ${project.id}`} aria-hidden="true">
       {project.id === 'travel' && <img className="landscape" loading="lazy" alt="" src="/travel.webp" />}

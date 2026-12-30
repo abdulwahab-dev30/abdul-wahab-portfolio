@@ -34,7 +34,7 @@ export const skills = [
 ] as const
 
 export type Project = {
-  id: 'travel' | 'finance' | 'leads' | 'pulsekit' | 'pinflow' | 'namma'
+  id: 'travel' | 'finance' | 'leads' | 'pulsekit' | 'pinflow' | 'namma' | 'lastseat' | 'metalens' | 'autoqa'
   url?: string
   urlLabel?: string
   name: string
@@ -118,4 +118,41 @@ export const projects: readonly Project[] = [
     stack: ['UI redesign', 'API troubleshooting'],
     preview: 'Contribution illustration · Not a live screenshot',
   },
+  {
+    id: 'lastseat',
+    name: 'LastSeat',
+    url: 'https://lastseat-two.vercel.app/?demo=handoff',
+    urlLabel: 'Live simulator',
+    kind: 'Concurrency simulator · Portfolio lab',
+    summary: 'A cinema-seat booking simulator that demonstrates race conditions, timed reservations and queue handoffs with up to 10,000 simulated buyers.',
+    contribution: 'The C# and ASP.NET Core engine coordinates a first-in, first-out queue, protects seat state with synchronization and streams booking events to a React dashboard.',
+    detail: 'Each run uses one HTTP request and isolated server-side simulated buyers, not 10,000 network requests or a production ticketing system.',
+    stack: ['C#', 'ASP.NET Core', 'React', 'TypeScript'],
+    preview: 'Feature illustration · Simulated data',
+  },
+  {
+    id: 'metalens',
+    name: 'MetaLens',
+    url: 'https://metalens-zeta.vercel.app/',
+    urlLabel: 'Live demo',
+    kind: 'Image metadata & privacy · Portfolio lab',
+    summary: 'An image metadata inspector and cleaner that works locally in the browser so selected photos do not need to be uploaded.',
+    contribution: 'A C++20/WebAssembly engine checks image containers and rebuilds cleaned copies; a browser worker decodes metadata and verifies matching decoded pixels before download.',
+    detail: 'The public sample contains synthetic metadata. Supported photos can be inspected and cleaned; optional saved reports contain summary counts only.',
+    stack: ['C++', 'WebAssembly', 'React', 'TypeScript', 'Supabase'],
+    preview: 'Feature illustration · Synthetic example',
+  },
+  {
+    id: 'autoqa',
+    name: 'AutoQA',
+    url: 'https://autoqa-report-demo.vercel.app/examples/index.html',
+    urlLabel: 'View sample reports',
+    kind: 'Local QA automation · Developer toolkit',
+    summary: 'A local testing toolkit that runs repeatable browser, responsive-layout and API checks and produces evidence-rich HTML reports.',
+    contribution: 'Python, Playwright and HTTPX power the CLI, test-plan validation, screenshot capture and report generation. YAML plans make test runs repeatable.',
+    detail: 'The toolkit supports API contract checks and CI regression reporting. Public examples use synthetic data; the hosted web runner is access-controlled.',
+    stack: ['Python', 'Playwright', 'HTTPX', 'GitHub Actions'],
+    preview: 'Report illustration · Synthetic example',
+  },
+
 ]

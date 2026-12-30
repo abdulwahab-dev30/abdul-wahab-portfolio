@@ -184,6 +184,9 @@ const projectCapabilities = {
   pulsekit:['HTTP testing','Webhook validation','Request history'],
   pinflow:['Image annotation','Task assignment','PDF reports'],
   namma:['UI redesign','Interface fixes','API troubleshooting'],
+  lastseat:['Queue handoffs','Seat reservations','Concurrency simulation'],
+  metalens:['Local processing','Metadata cleanup','Pixel verification'],
+  autoqa:['Browser testing','API contracts','Evidence reports'],
 } as const
 function ProjectFilm({index,open,paused}:{index:number;open:(p:Project)=>void;paused:boolean}) {
   const project=projects[index-6]
