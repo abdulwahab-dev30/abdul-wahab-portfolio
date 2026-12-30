@@ -61,8 +61,21 @@ function Namma() {
   return <div className="lead-board device"><div className="lead-nav"><b><i/>Namma Place</b><span>Contribution</span><span>UI & APIs</span></div><div className="lead-table"><strong>App improvements</strong><div className="query">Collaboration · Existing application</div>{[['UI','Layout','Improved'],['Design','Interface','Updated'],['API','Errors','Resolved']].map(([area,task,result])=><div className="lead-row" key={area}><span><i/>{area}</span><span>{task}</span><span>{result}</span></div>)}</div></div>
 }
 
+function ProjectEvidence({ title, rows }: { title: string; rows: readonly (readonly [string, string, string])[] }) {
+  return <div className="lead-board device"><div className="lead-nav"><b><i/>{title}</b><span>Portfolio lab</span></div><div className="lead-table"><strong>{title} overview</strong><div className="query">Feature illustration · Demo scenario</div>{rows.map(([area,task,result])=><div className="lead-row" key={area}><span><i/>{area}</span><span>{task}</span><span>{result}</span></div>)}</div></div>
+}
+function LastSeat() {
+  return <ProjectEvidence title="LastSeat" rows={[[ 'Seat D8', 'Hold', 'Expires' ], [ 'Queue', 'FIFO', 'Handoff' ], [ 'Next buyer', 'Confirm', 'Booked' ]]}/>
+}
+function MetaLens() {
+  return <ProjectEvidence title="MetaLens" rows={[[ 'Metadata', '39 → 5', 'Tags' ], [ 'Sensitive', '18 → 0', 'Tags' ], [ 'Pixels', 'Decoded', 'Match' ]]}/>
+}
+function AutoQA() {
+  return <ProjectEvidence title="AutoQA" rows={[[ 'Before', '12 / 14', 'Passed' ], [ 'After', '14 / 14', 'Passed' ], [ 'Issues', '2', 'Resolved' ]]}/>
+}
+
 export function Preview({ project }: { project: Project }) {
-  const Device = { travel: Travel, finance: Finance, leads: Leads, pulsekit: Pulsekit, pinflow: PinFlow, namma: Namma }[project.id]
+  const Device = { travel: Travel, finance: Finance, leads: Leads, pulsekit: Pulsekit, pinflow: PinFlow, namma: Namma, lastseat: LastSeat, metalens: MetaLens, autoqa: AutoQA }[project.id]
   return (
     <div className={`visual ${project.id}`} aria-hidden="true">
       {project.id === 'travel' && <img className="landscape" loading="lazy" alt="" src="/travel.webp" />}

@@ -34,7 +34,7 @@ export const skills = [
 ] as const
 
 export type Project = {
-  id: 'travel' | 'finance' | 'leads' | 'pulsekit' | 'pinflow' | 'namma'
+  id: 'travel' | 'finance' | 'leads' | 'pulsekit' | 'pinflow' | 'namma' | 'lastseat' | 'metalens' | 'autoqa'
   url?: string
   urlLabel?: string
   name: string
@@ -117,5 +117,41 @@ export const projects: readonly Project[] = [
     detail: 'This is a contribution case study, not an end-to-end build; no public demo or source is listed.',
     stack: ['UI redesign', 'API troubleshooting'],
     preview: 'Contribution illustration · Not a live screenshot',
+  },
+  {
+    id: 'lastseat',
+    name: 'LastSeat',
+    url: 'https://lastseat-two.vercel.app/?demo=handoff',
+    urlLabel: 'Live booking simulator',
+    kind: 'Concurrency simulator · Personal project',
+    summary: 'An interactive cinema-seat reservation simulator where up to 10,000 in-process simulated buyers queue for one seat.',
+    contribution: 'The C#/.NET engine streams admission, hold expiry, FIFO handoff and confirmation events to a React interface in real time.',
+    detail: 'One HTTP request starts each isolated simulation. It is not a live ticketing system, a network load test or a production throughput benchmark.',
+    stack: ['C#', 'ASP.NET Core', 'React', 'TypeScript'],
+    preview: 'Feature illustration · Simulated scenario',
+  },
+  {
+    id: 'metalens',
+    name: 'MetaLens',
+    url: 'https://metalens-zeta.vercel.app/',
+    urlLabel: 'Live image privacy analyzer',
+    kind: 'Image metadata & privacy · Personal project',
+    summary: 'Inspect metadata in supported images and create a copy without selected sensitive metadata, directly in the browser.',
+    contribution: 'A React dashboard uses a C++20/WebAssembly engine to rebuild supported image containers locally and verify that decoded pixels match before download.',
+    detail: 'The public synthetic example demonstrates camera and GPS tags in the file itself, not identity or IP tracking. Images stay on the device; necessary rendering metadata can remain.',
+    stack: ['C++', 'WebAssembly', 'React', 'TypeScript'],
+    preview: 'Feature illustration · Synthetic metadata',
+  },
+  {
+    id: 'autoqa',
+    name: 'AutoQA',
+    url: 'https://autoqa-report-demo.vercel.app/examples/index.html',
+    urlLabel: 'View public sample reports',
+    kind: 'QA automation toolkit · Personal project',
+    summary: 'A local-first Python/Playwright toolkit for repeatable web, responsive and API checks with screenshots and structured reports.',
+    contribution: 'The project supports deterministic test plans, API contracts, HTML evidence and CI regression reporting. The public report compares a synthetic demo before and after fixes.',
+    detail: 'The sample shows 12 of 14 checks passing before fixes and 14 of 14 afterward. The live web runner is protected; this link opens only sanitized public example reports.',
+    stack: ['Python', 'Playwright', 'HTTPX', 'GitHub Actions'],
+    preview: 'Feature illustration · Public synthetic report',
   },
 ]

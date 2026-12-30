@@ -5,6 +5,11 @@ import { DotLabel, Arrow } from './Controls'
 // Use dated project milestones where employment start dates are unavailable.
 const chapters = [
   {
+    date:'30 December', year:'2026', color:'#6386d3',
+    title:'LastSeat, MetaLens & AutoQA', place:'C#/.NET, C++/WASM, Python',
+    copy:'I explored server-side concurrency, local image privacy and repeatable QA evidence in three personal projects. Each has a public demo or sample report.',
+  },
+  {
     date:'27 December', year:'2026', color:'#ff8044',
     title:'Pulsekit', place:'React, TypeScript and FastAPI',
     copy:'I built an interactive API troubleshooting lab to test HTTP errors, latency and webhook signatures. The demo records requests and rejects duplicate events.',

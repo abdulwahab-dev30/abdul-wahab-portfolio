@@ -7,7 +7,7 @@ export const rooms = [
     role: 'Web Developer', hue: '#375b90',
     intro: 'Travel itineraries, dashboards and research tools built with React and Supabase.',
     services: ['Custom websites', 'Responsive dashboards', 'Content management', 'Search and performance', 'Hosting and analytics'],
-    work: [project('travel'), project('leads')],
+    work: [project('travel'), project('leads'), project('metalens')],
   },
   {
     id: 'app-development', title: 'App Development', lines: ['App', 'Development'],
@@ -35,7 +35,7 @@ export const rooms = [
     role: 'API Developer', hue: '#ca6f41',
     intro: 'I build and troubleshoot REST APIs, webhooks and the tools teams use for calendars, payments and accounting.',
     services: ['REST APIs', 'Payment flows with Stripe', 'QuickBooks invoicing', 'Google Calendar events', 'Authentication and webhooks'],
-    work: [project('pulsekit'), project('namma'), {
+    work: [project('pulsekit'), project('lastseat'), project('autoqa'), project('namma'), {
       id: 'systems', kind: 'Client work', name: 'Connected workflows',
       summary: 'An appointment can involve a calendar event, a payment and an invoice. Each lives in a different tool.',
       contribution: 'I work with the Google Calendar, Stripe and QuickBooks APIs to keep these tasks inside the apps that teams use every day.',
